@@ -14,7 +14,7 @@ import {
   CheckCircle2,
   FolderKanban,
   ExternalLink,
-} from "lucide-react";
+} from "@/components/icons";
 import { PortfolioData, PortfolioCategoryData } from "@/types/portfolio";
 
 export default function PortfolioAdminPage() {

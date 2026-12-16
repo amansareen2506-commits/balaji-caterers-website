@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Save, Loader2, Info, ShieldCheck, HelpCircle, FileText, Landmark, FileQuestion } from "lucide-react";
+import { Save, Loader2, Info, ShieldCheck, HelpCircle, FileText, Landmark, FileQuestion } from "@/components/icons";
 
 export default function AdminFooterPage() {
   const [loading, setLoading] = useState(true);

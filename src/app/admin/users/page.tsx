@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Users, Plus, Trash2, Edit2, Loader2, Key, CheckSquare, Square, Shield } from "lucide-react";
+import { Users, Plus, Trash2, Edit2, Loader2, Key, CheckSquare, Square, Shield } from "@/components/icons";
 
 const MODULES = [
   { id: "dashboard", name: "Dashboard Stats" },

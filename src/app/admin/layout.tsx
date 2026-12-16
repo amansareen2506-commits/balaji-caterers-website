@@ -31,7 +31,7 @@ import {
   HelpCircle,
   FileText,
   Smile,
-} from "lucide-react";
+} from "@/components/icons";
 import { useState, useEffect } from "react";
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {

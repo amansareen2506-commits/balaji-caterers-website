@@ -98,7 +98,7 @@ export default async function PackagesPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 font-sans flex flex-col justify-between transition-colors">
+    <div className="min-h-screen flex flex-col justify-between">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(packagesSchema) }}
@@ -106,20 +106,15 @@ export default async function PackagesPage() {
       <div>
         <Header />
 
-        {/* Hero Section */}
-        <section className="bg-gradient-to-r from-amber-500/10 via-orange-500/5 to-transparent py-20 px-6">
-          <div className="max-w-7xl mx-auto text-center space-y-4">
-            <h1 className="text-4xl sm:text-5xl font-bold text-slate-900">
-              Our Premium Catering Packages
-            </h1>
-            <p className="max-w-2xl mx-auto text-sm text-slate-600">
-              Explore our curated catering menus tailormade for weddings, corporate galas, birthday bashes, and intimate family gatherings.
-            </p>
-          </div>
+        <section className="wrap pt-10 pb-4 sm:pt-14">
+          <h1 className="h1 max-w-3xl">Catering packages</h1>
+          <p className="lead mt-4 max-w-2xl">
+            Curated menus for weddings, corporate events, birthdays and family gatherings. Pick a package or estimate your budget below.
+          </p>
         </section>
 
         {/* Packages Grid client */}
-        <section className="py-16 px-6 max-w-7xl mx-auto">
+        <section className="wrap py-8 sm:py-10">
           <PackagesPageClient
             packages={cleanPackages}
             whatsapp={settings?.whatsappNumber}

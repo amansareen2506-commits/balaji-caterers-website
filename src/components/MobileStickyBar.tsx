@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { Phone, MessageCircle } from "lucide-react";
+import { Phone, MessageCircle } from "@/components/icons";
 import { trackWhatsAppClick } from "@/lib/gtag";
 
 interface MobileStickyBarProps {
@@ -29,14 +29,14 @@ export function MobileStickyBar({
   return (
     <aside
       aria-label="Quick contact bar"
-      className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-slate-950/95 backdrop-blur-md border-t border-slate-200/90 dark:border-slate-800 px-3 py-2 flex items-center justify-between gap-2.5 shadow-[0_-4px_20px_rgba(0,0,0,0.08)]"
+      className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#FBFAF7]/95 dark:bg-stone-950/95 backdrop-blur-md border-t border-stone-200 dark:border-stone-800 px-4 py-2.5 flex items-center gap-3"
     >
       <a
         href={`tel:${cleanPhone}`}
         aria-label="Call Verma Caterers"
-        className="flex-1 flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs shadow-sm active:scale-95 transition-all text-center"
+        className="flex-1 flex h-11 items-center justify-center gap-2 rounded-lg border border-stone-300 text-sm font-medium text-stone-900 dark:text-white dark:border-stone-700"
       >
-        <Phone className="w-3.5 h-3.5 text-amber-400" />
+        <Phone className="w-4 h-4" />
         <span>Call Now</span>
       </a>
 
@@ -46,9 +46,9 @@ export function MobileStickyBar({
         rel="noopener noreferrer"
         onClick={() => trackWhatsAppClick("mobile_sticky_bar")}
         aria-label="Chat with Verma Caterers on WhatsApp"
-        className="flex-1 flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-gradient-to-r from-emerald-600 to-green-600 hover:from-emerald-700 hover:to-green-700 text-white font-bold text-xs shadow-md shadow-emerald-600/20 active:scale-95 transition-all text-center"
+        className="flex-1 flex h-11 items-center justify-center gap-2 rounded-lg bg-stone-900 text-sm font-medium text-white dark:bg-white dark:text-stone-900"
       >
-        <MessageCircle className="w-3.5 h-3.5 text-white" />
+        <MessageCircle className="w-4 h-4" />
         <span>WhatsApp</span>
       </a>
     </aside>

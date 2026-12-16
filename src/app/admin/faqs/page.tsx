@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { HelpCircle, Plus, Trash2, Edit2, Loader2, CheckCircle2, AlertCircle, Search } from "lucide-react";
+import { HelpCircle, Plus, Trash2, Edit2, Loader2, CheckCircle2, AlertCircle, Search } from "@/components/icons";
 
 export default function FaqsAdminPage() {
   const [faqs, setFaqs] = useState<any[]>([]);

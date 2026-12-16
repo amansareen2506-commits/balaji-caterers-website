@@ -1,17 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Roboto } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/components/Providers";
-import { FloatingSocials } from "@/components/FloatingSocials";
 import { MobileStickyBar } from "@/components/MobileStickyBar";
 import CookieBanner from "@/components/CookieBanner";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import { prisma } from "@/lib/prisma";
 
-const roboto = Roboto({
-  weight: ["300", "400", "500", "700"],
+const roboto = Inter({
   subsets: ["latin"],
-  variable: "--font-roboto",
+  variable: "--font-roboto", // variable name kept: referenced by tailwind.config + globals.css
   display: "swap",
 });
 
@@ -206,11 +204,10 @@ export default async function RootLayout({
           }}
         />
       </head>
-      <body className="font-sans antialiased min-h-screen bg-[#F8F7F3] text-[#111827] dark:bg-slate-950 dark:text-slate-100 transition-colors overflow-x-hidden pb-16 sm:pb-0">
+      <body className="font-sans antialiased min-h-screen bg-[#FBFAF7] text-stone-900 dark:bg-stone-950 dark:text-stone-100 overflow-x-hidden pb-16 md:pb-0">
         <GoogleAnalytics gaId={settings?.googleAnalyticsId} />
         <Providers>
           {children}
-          <FloatingSocials />
           <MobileStickyBar phone={settings?.phone} whatsapp={settings?.whatsappNumber} />
           <CookieBanner />
         </Providers>

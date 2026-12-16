@@ -1,15 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Building2 } from "lucide-react";
+import { Building2 } from "@/components/icons";
 
 export default function VenuePartnerMarquee() {
   const [venues, setVenues] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch("/api/venues")
-      .then((res) => res.json())
+    fetch("/api/venues", { signal: AbortSignal.timeout(8000) })
+      .then((res) => (res.ok ? res.json() : ({} as any)))
       .then((data) => {
         if (data.venues) setVenues(data.venues);
       })
@@ -17,45 +17,36 @@ export default function VenuePartnerMarquee() {
       .finally(() => setLoading(false));
   }, []);
 
-  if (loading || venues.length === 0) return null;
+  if (loading) return null; // optional section: render nothing until data exists (no skeleton that may never resolve)
+  if (venues.length === 0) return null;
 
-  // Double the array to guarantee seamless looping
-  const marqueeItems = [...venues, ...venues];
+  const items = [...venues, ...venues]; // doubled for a seamless loop
 
   return (
-    <div className="bg-slate-50 dark:bg-slate-950 border-y border-slate-200/60 dark:border-slate-800/80 py-10 overflow-hidden relative transition-colors">
-      <div className="max-w-7xl mx-auto px-6 mb-6 flex items-center justify-between">
-        <div>
-          <span className="text-[10px] font-bold tracking-widest text-amber-700 dark:text-amber-400 uppercase">Banquet & Farmhouses</span>
-          <h2 className="text-xl md:text-2xl font-bold text-slate-900 dark:text-white mt-1">Our Venue Partners</h2>
-        </div>
+    <section className="overflow-hidden border-t border-stone-200 py-10 dark:border-stone-800" aria-label="Venue partners">
+      <div className="wrap">
+        <h2 className="h3 text-xl">Our venue partners</h2>
       </div>
-
-      {/* Marquee Wrapper */}
-      <div className="relative w-full overflow-hidden select-none flex">
-        {/* Continuous animation container */}
-        <div className="flex gap-12 items-center animate-[marquee_25s_linear_infinite] hover:[animation-play-state:paused] whitespace-nowrap min-w-full">
-          {marqueeItems.map((item, idx) => (
+      <div className="mt-8 flex select-none">
+        <div className="flex min-w-full items-center gap-14 whitespace-nowrap animate-[marquee_30s_linear_infinite] hover:[animation-play-state:paused]">
+          {items.map((item, idx) => (
             <a
               key={`${item.id}-${idx}`}
               href={item.websiteUrl || "#"}
               target={item.websiteUrl ? "_blank" : undefined}
               rel="noopener noreferrer"
-              className="flex items-center gap-3 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 px-6 py-4 rounded-2xl shadow-sm hover:border-amber-500/40 hover:shadow-md transition-all flex-shrink-0"
+              className="flex shrink-0 items-center gap-3 text-stone-600 transition-colors hover:text-stone-900 dark:text-stone-400 dark:hover:text-white"
             >
               {item.logoUrl ? (
-                <img src={item.logoUrl} alt={item.name} className="h-10 w-auto max-w-[120px] object-contain" />
+                <img src={item.logoUrl} alt="" className="h-9 w-auto max-w-[120px] object-contain" />
               ) : (
-                <Building2 className="w-6 h-6 text-amber-500" />
+                <Building2 className="h-6 w-6" />
               )}
-              <div className="text-left">
-                <p className="text-xs font-bold text-slate-800 dark:text-slate-100 leading-tight">{item.name}</p>
-                {item.address && <p className="text-[9px] text-slate-400 dark:text-slate-400 mt-0.5 max-w-[120px] truncate">{item.address}</p>}
-              </div>
+              <span className="text-sm font-medium">{item.name}</span>
             </a>
           ))}
         </div>
       </div>
-    </div>
+    </section>
   );
 }

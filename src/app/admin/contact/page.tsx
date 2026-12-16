@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Mail, Phone, MapPin, Loader2, Save, Plus, Trash2, ArrowUp, ArrowDown } from "lucide-react";
+import { Mail, Phone, MapPin, Loader2, Save, Plus, Trash2, ArrowUp, ArrowDown } from "@/components/icons";
 
 export default function ContactSettingsPage() {
   const [loading, setLoading] = useState(true);

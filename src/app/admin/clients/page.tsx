@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Users, Plus, Trash2, Edit2, Loader2, CheckCircle2, AlertCircle, Upload, ExternalLink } from "lucide-react";
+import { Users, Plus, Trash2, Edit2, Loader2, CheckCircle2, AlertCircle, Upload, ExternalLink } from "@/components/icons";
 
 export default function ClientsAdminPage() {
   const [clients, setClients] = useState<any[]>([]);

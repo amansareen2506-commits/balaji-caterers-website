@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Header } from "@/components/Header";
+import { JsonLd } from "@/components/JsonLd";
 import { Footer } from "@/components/Footer";
 import { PublicForm } from "@/components/PublicForm";
-import { Sparkles, CheckCircle2, MessageCircle, Phone, Snowflake, Mic, Layers, ShieldCheck } from "lucide-react";
+import { Sparkles, CheckCircle2, MessageCircle, Phone, Snowflake, Mic, Layers, ShieldCheck } from "@/components/icons";
 import { BUSINESS_CONFIG, isOwnerValueSet } from "@/lib/config";
 
 export const metadata: Metadata = {
@@ -44,26 +45,24 @@ export default function EventAddOnsPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col justify-between">
+    <div className="min-h-screen bg-[#FBFAF7] dark:bg-stone-950 text-stone-900 dark:text-stone-100 flex flex-col justify-between">
+      <JsonLd crumbs={[["Services", "/services"], ["Event Add-Ons & Rentals", "/services/add-ons"]]} service="Event anchoring, cooler rentals, mattress rentals and other event add-ons across Delhi NCR." />
       <Header />
-      <main className="flex-1 max-w-6xl mx-auto px-6 py-24 sm:py-28 space-y-16">
+      <main className="flex-1 max-w-6xl mx-auto px-6 py-10 sm:py-14 space-y-10">
         {/* Breadcrumb */}
-        <nav aria-label="Breadcrumb" className="text-xs text-slate-500 flex items-center gap-2">
-          <Link href="/" className="hover:text-amber-600">Home</Link>
+        <nav aria-label="Breadcrumb" className="text-xs text-stone-500 flex items-center gap-2">
+          <Link href="/" className="hover:text-amber-700">Home</Link>
           <span>/</span>
-          <Link href="/services" className="hover:text-amber-600">Services</Link>
+          <Link href="/services" className="hover:text-amber-700">Services</Link>
           <span>/</span>
-          <span className="text-slate-800 dark:text-slate-200 font-bold">Event Add-Ons</span>
+          <span className="text-stone-800 dark:text-stone-200 font-bold">Event Add-Ons</span>
         </nav>
 
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <span className="text-xs font-bold uppercase tracking-widest text-amber-600 dark:text-amber-400 bg-amber-500/10 px-3.5 py-1.5 rounded-full border border-amber-500/20">
-            Event Support Infrastructure
-          </span>
-          <h1 className="text-3xl sm:text-5xl font-extrabold text-slate-900 dark:text-white">
+          <h1 className="text-3xl sm:text-5xl font-semibold text-stone-900 dark:text-white">
             Event Add-Ons & Equipment Rentals
           </h1>
-          <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+          <p className="text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
             From temperature management and traditional seating to engaging anchors, we supply essential event rentals to make your celebration seamless across Delhi NCR.
           </p>
         </div>
@@ -75,32 +74,30 @@ export default function EventAddOnsPage() {
             return (
               <div
                 key={idx}
-                className="bg-white dark:bg-slate-900 rounded-3xl p-8 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between group hover:border-amber-500/40 transition-all"
+                className="bg-white dark:bg-stone-900 rounded-xl p-8 border border-stone-200 dark:border-stone-800 flex flex-col justify-between group hover:border-amber-500/40 transition-all"
               >
                 <div className="space-y-4">
-                  <div className="w-12 h-12 rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center">
-                    <Icon className="w-6 h-6" />
-                  </div>
-                  <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+                  <Icon className="h-6 w-6 text-amber-700" />
+                  <h2 className="text-xl font-bold text-stone-900 dark:text-white">
                     {item.title}
                   </h2>
-                  <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                  <p className="text-xs text-stone-600 dark:text-stone-300 leading-relaxed">
                     {item.desc}
                   </p>
                 </div>
 
-                <div className="pt-6 mt-6 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                <div className="pt-6 mt-6 border-t border-stone-100 dark:border-stone-800 flex items-center justify-between">
                   {hasPrice ? (
                     <div>
-                      <span className="text-[10px] text-slate-400 uppercase font-bold">Starts from</span>
-                      <p className="text-lg font-bold text-amber-600">₹{item.price}</p>
+                      <span className="text-xs text-stone-400 uppercase font-bold">Starts from</span>
+                      <p className="text-lg font-bold text-amber-700">₹{item.price}</p>
                     </div>
                   ) : (
-                    <span className="text-xs text-slate-500 font-medium">Custom quotation upon request</span>
+                    <span className="text-xs text-stone-500 font-medium">Custom quotation upon request</span>
                   )}
                   <a
                     href="#contact"
-                    className="py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs transition-colors shadow-sm"
+                    className="btn-primary"
                   >
                     Get a Free Quote
                   </a>
@@ -111,13 +108,13 @@ export default function EventAddOnsPage() {
         </div>
 
         {/* Form */}
-        <section id="contact" className="bg-white dark:bg-slate-900 rounded-3xl p-8 sm:p-12 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <section id="contact" className="bg-white dark:bg-stone-900 rounded-xl p-8 sm:p-12 border border-stone-200 dark:border-stone-800">
           <div className="max-w-2xl mx-auto space-y-6">
             <div className="text-center space-y-2">
-              <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+              <h2 className="text-2xl sm:text-3xl font-bold text-stone-900 dark:text-white">
                 Enquire for Add-Ons & Rentals
               </h2>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-stone-500">
                 Specify your rental dates, quantities, and delivery location.
               </p>
             </div>

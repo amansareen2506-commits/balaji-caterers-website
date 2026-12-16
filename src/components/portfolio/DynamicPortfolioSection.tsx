@@ -1,12 +1,10 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { HeroPortfolioSlider } from "./HeroPortfolioSlider";
 import { CategoryFilterBar } from "./CategoryFilterBar";
 import { PortfolioSearchBar } from "./PortfolioSearchBar";
 import { PortfolioGrid } from "./PortfolioGrid";
 import { PortfolioCategoryData, PortfolioData } from "@/types/portfolio";
-import { Sparkles, Layers } from "lucide-react";
 
 interface DynamicPortfolioSectionProps {
   initialCategories?: PortfolioCategoryData[];
@@ -20,7 +18,6 @@ export function DynamicPortfolioSection({
   initialPortfolios = [],
 }: DynamicPortfolioSectionProps) {
   const [categories, setCategories] = useState<PortfolioCategoryData[]>(initialCategories);
-  const [featured, setFeatured] = useState<PortfolioData[]>(initialFeatured);
   const [portfolios, setPortfolios] = useState<PortfolioData[]>(initialPortfolios);
 
   const [activeCategory, setActiveCategory] = useState<string>("all");
@@ -40,18 +37,6 @@ export function DynamicPortfolioSection({
     }
   }, [initialCategories]);
 
-  // Fetch featured portfolios for Hero Slider if missing
-  useEffect(() => {
-    if (initialFeatured.length === 0) {
-      fetch("/api/portfolios/featured")
-        .then((res) => res.json())
-        .then((data) => {
-          if (data.portfolios) setFeatured(data.portfolios);
-        })
-        .catch(console.error);
-    }
-  }, [initialFeatured]);
-
   // Fetch portfolios dynamically whenever category, search query, or sort option changes
   useEffect(() => {
     setLoading(true);
@@ -70,54 +55,20 @@ export function DynamicPortfolioSection({
   }, [activeCategory, searchQuery, sortOption]);
 
   return (
-    <div className="space-y-16">
-      {/* 1. Hero Featured Portfolio Slider */}
-      {featured.length > 0 && (
-        <section className="space-y-6">
-          <div className="text-center max-w-2xl mx-auto space-y-2">
-            <span className="text-xs font-extrabold uppercase tracking-widest text-amber-800 inline-flex items-center gap-1">
-              <Sparkles className="w-3.5 h-3.5 fill-amber-500" /> Featured Celebrations
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-bold text-slate-900">
-              Grand Events Showcase
-            </h2>
-          </div>
-          <HeroPortfolioSlider portfolios={featured} />
-        </section>
-      )}
+    <div>
+      <div className="max-w-2xl">
+        <h2 className="h2">Our recent projects</h2>
+        <p className="lead mt-4">Weddings, parties and corporate events we have catered and styled across Delhi NCR.</p>
+      </div>
 
-      {/* 2. Full Portfolio Showcase Section with Dynamic Categories, Search, and Grid */}
-      <section id="portfolio" className="space-y-8 pt-6">
-        <div className="text-center max-w-2xl mx-auto space-y-2">
-          <span className="text-xs font-extrabold uppercase tracking-widest text-amber-800 inline-flex items-center gap-1">
-            <Layers className="w-3.5 h-3.5" /> Full Event Gallery
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-bold text-slate-900">
-            Explore Our Recent Projects
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-600">
-            Filter by service category or search for specific decorations, dishes, and setups.
-          </p>
-        </div>
+      <div className="mt-8 space-y-4">
+        <CategoryFilterBar categories={categories} activeCategory={activeCategory} onSelectCategory={setActiveCategory} />
+        <PortfolioSearchBar searchQuery={searchQuery} onSearchChange={setSearchQuery} sortOption={sortOption} onSortChange={setSortOption} />
+      </div>
 
-        {/* Dynamic Category Filter Bar */}
-        <CategoryFilterBar
-          categories={categories}
-          activeCategory={activeCategory}
-          onSelectCategory={(slug) => setActiveCategory(slug)}
-        />
-
-        {/* Search Bar & Sorting */}
-        <PortfolioSearchBar
-          searchQuery={searchQuery}
-          onSearchChange={(q) => setSearchQuery(q)}
-          sortOption={sortOption}
-          onSortChange={(s) => setSortOption(s)}
-        />
-
-        {/* Dynamic Cards Grid */}
+      <div className="mt-10">
         <PortfolioGrid portfolios={portfolios} loading={loading} />
-      </section>
+      </div>
     </div>
   );
 }

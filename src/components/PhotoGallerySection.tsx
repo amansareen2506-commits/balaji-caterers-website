@@ -2,7 +2,7 @@
 
 import { useState, useMemo } from "react";
 import Link from "next/link";
-import { X, Image as ImageIcon, ZoomIn, Eye, ChevronRight } from "lucide-react";
+import { X, Image as ImageIcon, ZoomIn, Eye, ChevronRight } from "@/components/icons";
 
 interface GalleryItem {
   id: string;
@@ -51,7 +51,7 @@ export function PhotoGallerySection({ galleryItems }: PhotoGallerySectionProps) 
     <div
       key={`${keyPrefix}-${item.id}-${idx}`}
       onClick={() => setLightboxImg(item)}
-      className="relative w-72 aspect-[4/3] sm:w-80 rounded-3xl overflow-hidden shadow-md border border-slate-200/60 dark:border-slate-800 group flex-shrink-0 transition-transform duration-300 hover:scale-[1.02] hover:shadow-xl cursor-pointer bg-slate-100 dark:bg-slate-900"
+      className="relative w-72 aspect-[4/3] sm:w-80 rounded-xl overflow-hidden border border-stone-200/60 dark:border-stone-800 group flex-shrink-0 transition-transform duration-300 hover:scale-[1.02] cursor-pointer bg-stone-100 dark:bg-stone-900"
     >
       <img
         src={getWebpUrl(item.imageUrl)}
@@ -65,17 +65,12 @@ export function PhotoGallerySection({ galleryItems }: PhotoGallerySectionProps) 
       <div className="absolute inset-0 flex flex-col justify-between p-5 text-white">
         <button
           aria-label={`Zoom in on ${item.title}`}
-          className="self-end p-2 bg-white/20 backdrop-blur-md rounded-full opacity-0 group-hover:opacity-100 transition-opacity hover:bg-white/30"
+          className="self-end p-2 opacity-0 group-hover:opacity-100 transition-opacity hover:bg-white/30"
         >
           <ZoomIn className="w-4 h-4 text-white" />
         </button>
 
         <div className="space-y-1">
-          {item.category && (
-            <span className="text-[9px] font-bold tracking-widest uppercase bg-amber-500 text-white px-2.5 py-0.5 rounded-full inline-block shadow-sm">
-              {item.category}
-            </span>
-          )}
           <div className="font-bold text-sm truncate">{item.title}</div>
         </div>
       </div>
@@ -83,16 +78,13 @@ export function PhotoGallerySection({ galleryItems }: PhotoGallerySectionProps) 
   );
 
   return (
-    <section id="gallery" className="py-20 lg:py-24 bg-white/60 dark:bg-slate-950/60 border-t border-slate-200/60 dark:border-slate-800 overflow-hidden space-y-10 transition-colors">
+    <section id="gallery" className="py-10 sm:py-14 bg-white/60 dark:bg-stone-950/60 border-t border-stone-200/60 dark:border-stone-800 overflow-hidden space-y-10 transition-colors">
       {/* Section Header */}
       <div className="text-center max-w-2xl mx-auto space-y-3 px-6">
-        <span className="text-xs font-bold uppercase tracking-widest text-amber-700 dark:text-amber-400 inline-flex items-center gap-1.5 bg-amber-50 dark:bg-amber-950/60 px-3 py-1 rounded-full border border-amber-200/60 dark:border-amber-800/60">
-          <ImageIcon className="w-3.5 h-3.5" /> Event & Food Gallery
-        </span>
-        <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight">
+        <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-stone-900 dark:text-white leading-tight">
           Visual Culinary & Banqueting Gallery
         </h2>
-        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed font-normal">
+        <p className="text-xs sm:text-sm text-stone-600 dark:text-stone-400 leading-relaxed font-normal">
           Explore our authentic catering setups, live food counters, table arrangements, and thematic floral decors across Delhi NCR.
         </p>
 
@@ -103,21 +95,21 @@ export function PhotoGallerySection({ galleryItems }: PhotoGallerySectionProps) 
             aria-label={isPaused ? "Resume gallery scroll" : "Pause gallery scroll"}
             className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-semibold border transition-all ${
               isPaused
-                ? "bg-amber-500 text-white border-amber-500 shadow-sm"
-                : "bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-amber-500"
+                ? "bg-stone-900 text-white border-stone-900"
+                : "bg-white dark:bg-stone-900 text-stone-700 dark:text-stone-300 border-stone-200 dark:border-stone-800 hover:border-amber-500"
             }`}
           >
-            <span>{isPaused ? "▶ Resume" : "⏸ Pause"}</span>
+            <span>{isPaused ? "Resume" : "Pause"}</span>
           </button>
 
-          <div className="inline-flex items-center bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-0.5">
+          <div className="inline-flex items-center bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-xl p-0.5">
             <button
               onClick={() => { setSpeed("slow"); setIsPaused(false); }}
               aria-label="Set slow speed"
-              className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all ${
+              className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-all ${
                 speed === "slow"
-                  ? "bg-amber-500 text-white shadow-sm"
-                  : "text-slate-600 dark:text-slate-400 hover:text-amber-600 dark:hover:text-amber-400"
+                  ? "bg-stone-900 text-white dark:bg-white dark:text-stone-900 "
+                  : "text-stone-600 dark:text-stone-400 hover:text-amber-700 dark:hover:text-amber-400"
               }`}
             >
               Slow
@@ -125,10 +117,10 @@ export function PhotoGallerySection({ galleryItems }: PhotoGallerySectionProps) 
             <button
               onClick={() => { setSpeed("normal"); setIsPaused(false); }}
               aria-label="Set normal smooth speed"
-              className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all ${
+              className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-all ${
                 speed === "normal"
-                  ? "bg-amber-500 text-white shadow-sm"
-                  : "text-slate-600 dark:text-slate-400 hover:text-amber-600 dark:hover:text-amber-400"
+                  ? "bg-stone-900 text-white dark:bg-white dark:text-stone-900 "
+                  : "text-stone-600 dark:text-stone-400 hover:text-amber-700 dark:hover:text-amber-400"
               }`}
             >
               Smooth
@@ -136,10 +128,10 @@ export function PhotoGallerySection({ galleryItems }: PhotoGallerySectionProps) 
             <button
               onClick={() => { setSpeed("fast"); setIsPaused(false); }}
               aria-label="Set fast speed"
-              className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all ${
+              className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-all ${
                 speed === "fast"
-                  ? "bg-amber-500 text-white shadow-sm"
-                  : "text-slate-600 dark:text-slate-400 hover:text-amber-600 dark:hover:text-amber-400"
+                  ? "bg-stone-900 text-white dark:bg-white dark:text-stone-900 "
+                  : "text-stone-600 dark:text-stone-400 hover:text-amber-700 dark:hover:text-amber-400"
               }`}
             >
               Fast
@@ -180,8 +172,6 @@ export function PhotoGallerySection({ galleryItems }: PhotoGallerySectionProps) 
         </div>
 
         {/* Shadow Overlays */}
-        <div className="absolute top-0 bottom-0 left-0 w-20 bg-gradient-to-r from-[#F8F7F3] dark:from-slate-950 to-transparent pointer-events-none z-10" />
-        <div className="absolute top-0 bottom-0 right-0 w-20 bg-gradient-to-l from-[#F8F7F3] dark:from-slate-950 to-transparent pointer-events-none z-10" />
       </div>
 
       {/* Keyframe animation injected inline to avoid any dependency conflicts */}
@@ -207,7 +197,7 @@ export function PhotoGallerySection({ galleryItems }: PhotoGallerySectionProps) 
       <div className="text-center pt-2 px-6">
         <Link
           href="/gallery"
-          className="inline-flex items-center gap-2.5 bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs py-3.5 px-8 rounded-xl shadow-md shadow-amber-500/20 transition-all active:scale-95 uppercase tracking-wider focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500"
+          className="btn-primary"
         >
           <span>Explore Full Gallery</span>
           <ChevronRight className="w-4 h-4 text-white" />
@@ -217,7 +207,7 @@ export function PhotoGallerySection({ galleryItems }: PhotoGallerySectionProps) 
       {/* Image Lightbox modal */}
       {lightboxImg && (
         <div
-          className="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-50 flex items-center justify-center p-4"
+          className="fixed inset-0 bg-stone-950/90 z-50 flex items-center justify-center p-4"
           onClick={() => setLightboxImg(null)}
         >
           <div className="relative max-w-4xl max-h-[85vh] w-full h-full flex flex-col justify-center items-center">
@@ -236,14 +226,14 @@ export function PhotoGallerySection({ galleryItems }: PhotoGallerySectionProps) 
               <img
                 src={lightboxImg.imageUrl}
                 alt={lightboxImg.title}
-                className="max-w-full max-h-[70vh] object-contain rounded-2xl shadow-2xl border border-white/5"
+                className="max-w-full max-h-[70vh] object-contain rounded-xl border border-white/5"
               />
               <div className="text-center text-white mt-4 space-y-1">
                 <div className="font-bold text-base sm:text-lg">
                   {lightboxImg.title}
                 </div>
                 {lightboxImg.category && (
-                  <span className="text-[10px] font-bold text-amber-400 uppercase tracking-widest">
+                  <span className="text-xs font-bold text-amber-400">
                     Category: {lightboxImg.category}
                   </span>
                 )}

@@ -15,7 +15,7 @@ import {
   Eye,
   EyeOff,
   Copy,
-} from "lucide-react";
+} from "@/components/icons";
 
 export default function PackagesAdminPage() {
   const [packages, setPackages] = useState<any[]>([]);

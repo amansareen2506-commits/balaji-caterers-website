@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { prisma } from "@/lib/prisma";
-import { BookOpen, Calendar, ArrowRight, Sparkles } from "lucide-react";
+import { BookOpen, Calendar, ArrowRight, Sparkles } from "@/components/icons";
 
 export const metadata: Metadata = {
   title: "Catering Guides & Event Planning Blogs | Verma Caterers Delhi NCR",
@@ -102,55 +102,46 @@ export default async function BlogsListingPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
+    <div className="min-h-screen flex flex-col">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(blogsSchema) }}
       />
       <Header />
 
-      <main className="flex-grow pt-24 pb-16">
-        <section className="bg-gradient-to-b from-amber-500/10 via-slate-50 to-white py-16 px-6 border-b border-slate-200">
-          <div className="max-w-4xl mx-auto text-center space-y-4">
-            <span className="text-xs font-extrabold uppercase tracking-widest text-amber-800 inline-flex items-center gap-1.5 bg-amber-100 px-3.5 py-1 rounded-full">
-              <BookOpen className="w-4 h-4" /> Catering & Event Guides
-            </span>
-            <h1 className="text-3xl sm:text-5xl font-bold text-slate-900">
-              Planning Tips, Menu Ideas & Event Insights
-            </h1>
-            <p className="text-slate-600 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
-              Read practical advice from Delhi NCR’s premier caterers on choosing food menus, budget planning, live counter trends, and holy function requirements.
-            </p>
-          </div>
+      <main className="flex-grow pt-10 pb-10 sm:pt-14">
+        <section className="wrap pb-6">
+          <h1 className="h1 max-w-3xl">Planning tips, menu ideas and event insights</h1>
+          <p className="lead mt-4 max-w-2xl">
+            Practical advice from Delhi NCR’s caterers on choosing menus, budget planning, live counter trends and holy function requirements.
+          </p>
         </section>
 
-        <section className="max-w-7xl mx-auto px-6 py-16">
+        <section className="wrap py-6">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {displayBlogs.map((b) => (
               <article
                 key={b.id}
-                className="bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between group"
+                className="bg-white rounded-xl overflow-hidden border border-stone-200 transition-all flex flex-col justify-between group"
               >
                 <div>
-                  <div className="relative h-48 overflow-hidden bg-slate-100">
+                  <div className="relative h-48 overflow-hidden bg-stone-100">
                     <img
                       src={b.coverImage || "https://images.unsplash.com/photo-1555244162-803834f70033?w=600"}
                       alt={b.title}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
-                    <span className="absolute top-3 left-3 bg-amber-500 text-slate-950 font-bold text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full shadow-md">
-                      {b.category || "Catering Guide"}
-                    </span>
                   </div>
                   <div className="p-6 space-y-3">
-                    <div className="flex items-center gap-2 text-xs text-slate-400">
-                      <Calendar className="w-3.5 h-3.5" />
+                    <div className="flex items-center gap-2 text-xs text-stone-400">
+                      <span>{b.category || "Catering Guide"}</span>
+                      <span aria-hidden>·</span>
                       <span>{new Date(b.publishedAt || b.createdAt || Date.now()).toLocaleDateString("en-IN", { month: "short", day: "numeric", year: "numeric" })}</span>
                     </div>
-                    <h2 className="font-bold text-lg text-slate-900 group-hover:text-amber-800 transition-colors line-clamp-2">
+                    <h2 className="font-bold text-lg text-stone-900 group-hover:text-amber-800 transition-colors line-clamp-2">
                       {b.title}
                     </h2>
-                    <p className="text-xs text-slate-600 line-clamp-3 leading-relaxed">
+                    <p className="text-xs text-stone-600 line-clamp-3 leading-relaxed">
                       {b.excerpt || b.content?.substring(0, 120) + "..."}
                     </p>
                   </div>

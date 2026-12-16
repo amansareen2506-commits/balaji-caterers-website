@@ -1,13 +1,13 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Send, Loader2, MessageCircle } from "lucide-react";
+import { Send, Loader2, MessageCircle } from "@/components/icons";
 import { getLeadAttribution } from "@/lib/attribution";
 
 import { trackContactFormStart, trackContactFormSubmit, trackWhatsAppClick } from "@/lib/gtag";
 
 const DEFAULT_FIELDS = [
-  { id: "name", name: "name", label: "Your Name", placeholder: "Peeyush Kanth", required: true, isEnabled: true, displayOrder: 0, type: "text" },
+  { id: "name", name: "name", label: "Your Name", placeholder: "Full name", required: true, isEnabled: true, displayOrder: 0, type: "text" },
   { id: "phone", name: "phone", label: "Mobile Number", placeholder: "+91 98765 43210", required: true, isEnabled: true, displayOrder: 1, type: "text" },
   { id: "email", name: "email", label: "Email Address", placeholder: "you@example.com", required: false, isEnabled: true, displayOrder: 2, type: "email" },
   { id: "eventType", name: "eventType", label: "Event Type", placeholder: "Select Event", required: true, isEnabled: true, displayOrder: 3, type: "select" },
@@ -176,7 +176,7 @@ ${message ? "*Details:* " + message : ""}`.trim();
 
         setStatusMsg({
           type: "success",
-          text: settings?.successMessage || "✅ Enquiry Received! Our team will call you shortly.",
+          text: settings?.successMessage || "Enquiry received. Our team will call you shortly.",
         });
         setName("");
         setPhone("");
@@ -192,7 +192,7 @@ ${message ? "*Details:* " + message : ""}`.trim();
     } catch (err) {
       setStatusMsg({
         type: "success",
-        text: "💬 Opening WhatsApp with your enquiry details...",
+        text: "Opening WhatsApp with your enquiry details...",
       });
 
       const waText = `Hello Verma Caterers! I would like to enquire about your services:
@@ -212,26 +212,22 @@ ${message ? "*Details:* " + message : ""}`.trim();
   };
 
   return (
-    <div className="bg-white/90 dark:bg-slate-900 p-6 sm:p-10 rounded-3xl border border-stone-200/80 dark:border-slate-800 shadow-xs transition-colors">
-      <div className="font-extrabold text-2xl tracking-tight text-slate-900 dark:text-white mb-2">
-        {settings?.formTitle || "Request a Curated Tasting & Quote"}
-      </div>
-      <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-6 font-normal">
+    <div className="rounded-xl border border-stone-200 bg-white p-6 sm:p-8 dark:border-stone-800 dark:bg-stone-900">
+      <h3 className="text-xl font-semibold tracking-tight text-stone-900 dark:text-white">
+        {settings?.formTitle || "Request a quote"}
+      </h3>
+      <p className="mt-1 mb-6 text-sm text-stone-500 dark:text-stone-400">
         {settings?.formDescription || "Share your event vision with our culinary directors for a custom proposal."}
       </p>
 
       {statusMsg && (
         <div
-          className={`mb-6 p-4 rounded-xl text-xs font-semibold ${
-            statusMsg.type === "success"
-              ? "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60"
-              : "bg-red-50 dark:bg-red-950/40 text-red-800 dark:text-red-300 border border-red-200 dark:border-red-800/60"
-          }`}
+          role="status" className={`mb-6 rounded-lg border p-4 text-sm ${statusMsg.type === "success" ? "border-emerald-200 bg-emerald-50 text-emerald-900" : "border-red-200 bg-red-50 text-red-900"}`}
         >
           <p>{statusMsg.text}</p>
           {whatsappHandoffUrl && (
-            <div className="mt-3 pt-3 border-t border-emerald-200/80 dark:border-emerald-800/60 flex flex-col sm:flex-row items-center justify-between gap-3">
-              <span className="font-medium text-emerald-900 dark:text-emerald-300 text-[11px]">
+            <div className="mt-3 flex flex-col gap-3 border-t border-emerald-200 pt-3 sm:flex-row sm:items-center sm:justify-between">
+              <span className="text-sm">
                 Want instant assistance? Chat directly with our catering manager:
               </span>
               <a
@@ -239,9 +235,9 @@ ${message ? "*Details:* " + message : ""}`.trim();
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackWhatsAppClick("enquiry_success_handoff")}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm transition-all active:scale-95 flex-shrink-0"
+                className="btn-primary h-10 shrink-0"
               >
-                <MessageCircle className="w-3.5 h-3.5" />
+                <MessageCircle className="h-4 w-4" />
                 <span>Chat on WhatsApp</span>
               </a>
             </div>
@@ -260,20 +256,20 @@ ${message ? "*Details:* " + message : ""}`.trim();
 
             return (
               <div key={field.id} className={isWide ? "sm:col-span-2" : ""}>
-                <label htmlFor={`form-field-${field.id}`} className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                <label htmlFor={`form-field-${field.id}`} className="mb-1.5 block text-sm font-medium text-stone-800 dark:text-stone-200">
                   {cleanLabel} {field.required ? "*" : ""}
                 </label>
 
                 {field.type === "textarea" ? (
                   <textarea
                     id={`form-field-${field.id}`}
-                    rows={3}
+                    rows={4}
                     required={field.required}
                     value={val}
                     onChange={(e) => setter(e.target.value)}
                     placeholder={field.placeholder || ""}
                     aria-label={field.label}
-                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 rounded-xl py-3 px-4 text-sm focus:ring-2 focus:ring-amber-500 focus:border-amber-500 focus:outline-none transition-colors"
+                    className="field h-auto py-3"
                   />
                 ) : field.type === "select" ? (
                   <select
@@ -282,18 +278,18 @@ ${message ? "*Details:* " + message : ""}`.trim();
                     value={val}
                     onChange={(e) => setter(e.target.value)}
                     aria-label={field.label}
-                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl py-3 px-4 text-sm focus:ring-2 focus:ring-amber-500 focus:border-amber-500 focus:outline-none font-medium transition-colors"
+                    className="field"
                   >
                     <option value="">{field.placeholder || "Select Option"}</option>
                     {field.id === "eventType" ? (
                       dropdownEventTypes.map((opt) => (
-                        <option key={opt} value={opt} className="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">
+                        <option key={opt} value={opt} >
                           {opt}
                         </option>
                       ))
                     ) : (
                       dropdownServices.map((opt) => (
-                        <option key={opt} value={opt} className="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">
+                        <option key={opt} value={opt} >
                           {opt}
                         </option>
                       ))
@@ -311,7 +307,7 @@ ${message ? "*Details:* " + message : ""}`.trim();
                     autoComplete={field.id === "name" ? "name" : field.id === "phone" ? "tel" : field.id === "email" ? "email" : undefined}
                     inputMode={field.id === "phone" ? "tel" : field.id === "guestCount" ? "numeric" : undefined}
                     min={field.id === "eventDate" ? new Date().toISOString().split("T")[0] : undefined}
-                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 rounded-xl py-3 px-4 text-sm focus:ring-2 focus:ring-amber-500 focus:border-amber-500 focus:outline-none transition-colors"
+                    className="field"
                   />
                 )}
               </div>
@@ -332,16 +328,16 @@ ${message ? "*Details:* " + message : ""}`.trim();
           />
         </div>
 
-        <p className="text-[11px] text-slate-500 leading-tight">
-          By submitting, you agree to be contacted by phone or WhatsApp regarding your enquiry. See our <a href="/privacy-policy" className="text-amber-600 underline">Privacy Policy</a>.
+        <p className="text-xs text-stone-500">
+          By submitting, you agree to be contacted by phone or WhatsApp regarding your enquiry. See our <a href="/privacy-policy" className="underline underline-offset-2 hover:text-stone-900">Privacy Policy</a>.
         </p>
 
         <button
           type="submit"
           disabled={loading}
-          className="w-full py-3.5 rounded-full bg-amber-600 hover:bg-amber-700 text-white font-semibold text-sm shadow-xs flex items-center justify-center gap-2 transition-all active:scale-[0.99] mt-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600 disabled:opacity-70 cursor-pointer"
+          className="btn-primary h-12 w-full mt-2"
         >
-          {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />} Get a Free Quote
+          {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />} Send enquiry
         </button>
       </form>
     </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Sparkles, Plus, Trash2, Edit2, Loader2, CheckCircle2, AlertCircle, Eye, EyeOff, Hash } from "lucide-react";
+import { Sparkles, Plus, Trash2, Edit2, Loader2, CheckCircle2, AlertCircle, Eye, EyeOff, Hash } from "@/components/icons";
 
 export default function ServicesAdminPage() {
   const [services, setServices] = useState<any[]>([]);

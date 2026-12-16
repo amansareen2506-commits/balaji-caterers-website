@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
+import { stripEmoji } from "@/lib/text";
 import { PublicForm } from "@/components/PublicForm";
 import { ServicesSection } from "@/components/ServicesSection";
 import { DynamicPortfolioSection } from "@/components/portfolio/DynamicPortfolioSection";
@@ -25,8 +26,8 @@ import {
   HeartHandshake,
   CheckCircle2,
   BookOpen,
-  Calendar,
-} from "lucide-react";
+  ArrowRight,
+} from "@/components/icons";
 
 import { ensureDefaultHeroStatistics } from "@/lib/hero-stats";
 
@@ -291,448 +292,301 @@ export default async function HomePage() {
   const aboutTitle = settings?.aboutTitle || "Why Choose Verma Caterers";
   const aboutSubtitle = settings?.aboutSubtitle || "With 15+ years of experience and 500+ successful events in Delhi NCR, we bring passion, precision, and a personal touch to every celebration.";
 
-  return (
-    <div className="min-h-screen bg-[#F8F7F3] dark:bg-slate-950 text-[#111827] dark:text-slate-100 font-sans transition-colors">
-      {faqSchema && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-        />
-      )}
-      {/* Floating Action Buttons (Desktop Web) */}
-      <div className="fixed bottom-6 right-6 z-40 hidden md:flex flex-col gap-3.5 items-center pointer-events-auto">
-        <a
-          href={`https://wa.me/${whatsapp}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Chat with Verma Caterers on WhatsApp"
-          className="w-14 h-14 bg-emerald-500 hover:bg-emerald-600 text-white rounded-full flex items-center justify-center shadow-lg hover:shadow-xl shadow-emerald-500/30 transition-all duration-300 hover:scale-110 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500 shrink-0"
-          title="Chat on WhatsApp"
-        >
-          <MessageSquare className="w-6 h-6 stroke-[2.2] shrink-0" />
-        </a>
-        <a
-          href={`tel:${phone.replace(/[^0-9+]/g, "")}`}
-          aria-label="Call Verma Caterers"
-          className="w-14 h-14 bg-amber-500 hover:bg-amber-600 text-white rounded-full flex items-center justify-center shadow-lg hover:shadow-xl shadow-amber-500/30 transition-all duration-300 hover:scale-110 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500 shrink-0"
-          title="Call Now"
-        >
-          <Phone className="w-6 h-6 stroke-[2.2] shrink-0" />
-        </a>
-      </div>
+  const waNumber = whatsapp.replace(/[^0-9]/g, "");
+  const telHref = (n: string) => `tel:${n.replace(/[^0-9+]/g, "")}`;
 
-      {/* Navbar */}
+  const whyUs = [
+    { Icon: Award, title: "15+ years of trust", text: "Over a decade serving Delhi NCR families with reliable, authentic catering and event services." },
+    { Icon: ShieldCheck, title: "One-stop solution", text: "Catering, décor, sound, lighting, mattress and cooler rental, all coordinated by one team." },
+    { Icon: HeartHandshake, title: "Customised menus", text: "Menus built around your guest count, palate and the style of your celebration." },
+    { Icon: CheckCircle2, title: "Owner supervision", text: "Owned and personally supervised by Sandeep Verma, so food quality and service stay consistent." },
+  ];
+
+  return (
+    <div className="min-h-screen">
+      {faqSchema && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      )}
+
+      {/* Floating WhatsApp (desktop). Phone lives in the header and the mobile bar. */}
+      <a
+        href={`https://wa.me/${waNumber}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chat with Verma Caterers on WhatsApp"
+        title="Chat on WhatsApp"
+        className="fixed bottom-6 right-6 z-40 hidden md:flex h-12 w-12 items-center justify-center rounded-full bg-stone-900 text-white shadow-lg transition-colors hover:bg-stone-700"
+      >
+        <MessageSquare className="h-5 w-5" />
+      </a>
+
       <Header />
 
-      {/* Main Landmark Container */}
       <main id="main-content">
-        {/* Dynamic Homepage Offers Banner */}
-      {homepageOffers.length > 0 && (
-        <div className="bg-amber-50/40 border-b border-amber-100/50 py-4 px-6">
-          <div className="max-w-7xl mx-auto flex flex-col gap-3">
-            {homepageOffers.map((offer) => (
-              <div 
-                key={offer.id} 
-                className="flex flex-col sm:flex-row items-center justify-between gap-4 bg-white p-4 rounded-3xl border border-amber-100/70 shadow-sm transition-all hover:shadow-md hover:border-amber-200"
-              >
-                <div className="flex items-center gap-3.5 w-full sm:w-auto">
-                  <span className="flex-shrink-0 w-10 h-10 bg-gradient-to-br from-amber-400 to-amber-500 rounded-2xl flex items-center justify-center text-white text-base font-bold shadow-md shadow-amber-500/15">
-                    🎁
-                  </span>
-                  <div>
-                    <span className="inline-block text-[9px] font-bold text-amber-800 uppercase tracking-widest bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-100/40">
-                      Promo Offer
-                    </span>
-                    <p className="text-slate-800 font-semibold text-xs sm:text-sm mt-1.5 leading-relaxed">{offer.text}</p>
-                  </div>
-                </div>
-                {offer.redirectUrl && (
-                  <a
-                    href={offer.redirectUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full sm:w-auto text-center bg-slate-900 hover:bg-slate-800 text-white font-bold text-[10px] uppercase tracking-wider py-3 px-6 rounded-2xl transition-all shadow-sm active:scale-95 flex items-center justify-center gap-1.5"
-                  >
-                    View Offer Details
-                  </a>
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* Dynamic Hero Section */}
-      {/* Dynamic Homepage Sections */}
-      {homeSections
-        .filter((sec) => sec.isEnabled)
-        .map((sec) => {
-          switch (sec.sectionType) {
-            case "hero":
-              return (
-                <div key={sec.id}>
-                  <HeroSection hero={hero} phone={phone} whatsapp={whatsapp} />
-                </div>
-              );
-
-            case "about":
-              return (
-                <section key={sec.id} id="about" className="py-20 px-5 sm:px-8 max-w-7xl mx-auto transition-colors">
-                  <div className="text-center max-w-3xl mx-auto mb-14">
-                    <span className="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">{aboutTag}</span>
-                    <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white mt-1">
-                      {aboutTitle}
-                    </h2>
-                    <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-base mt-3 leading-relaxed">
-                      {aboutSubtitle}
-                    </p>
-                    <p className="text-slate-500 dark:text-slate-400 text-xs sm:text-sm mt-3 leading-relaxed font-normal">
-                      <strong>Verma Caterers & Events</strong> is a trusted catering and event management company serving Delhi, Dwarka, Gurugram, and the wider Delhi NCR area. We specialize in wedding catering, corporate gatherings, private buffets, floral decorations, and sound & DJ setups with personalized owner-directed service.
-                    </p>
-                  </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                    <div className="bg-white dark:bg-slate-900 p-7 rounded-2xl sm:rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md transition-all text-center space-y-3">
-                      <div className="w-12 h-12 bg-amber-50 dark:bg-amber-950/60 border border-amber-200/50 dark:border-amber-800/50 rounded-xl flex items-center justify-center mx-auto text-amber-700 dark:text-amber-400">
-                        <Award className="w-6 h-6" />
-                      </div>
-                      <div className="font-bold text-lg text-slate-900 dark:text-white">15+ Years Trust</div>
-                      <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-normal">
-                        Over a decade of serving Delhi NCR families with reliable, authentic catering and event services.
-                      </p>
-                    </div>
-
-                    <div className="bg-white dark:bg-slate-900 p-7 rounded-2xl sm:rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md transition-all text-center space-y-3">
-                      <div className="w-12 h-12 bg-amber-50 dark:bg-amber-950/60 border border-amber-200/50 dark:border-amber-800/50 rounded-xl flex items-center justify-center mx-auto text-amber-600 dark:text-amber-400">
-                        <ShieldCheck className="w-6 h-6" />
-                      </div>
-                      <div className="font-bold text-lg text-slate-900 dark:text-white">One-Stop Solution</div>
-                      <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-normal">
-                        Catering, décor, sound, lighting, mattress & cooler rental — everything seamlessly coordinated.
-                      </p>
-                    </div>
-
-                    <div className="bg-white dark:bg-slate-900 p-7 rounded-2xl sm:rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md transition-all text-center space-y-3">
-                      <div className="w-12 h-12 bg-amber-50 dark:bg-amber-950/60 border border-amber-200/50 dark:border-amber-800/50 rounded-xl flex items-center justify-center mx-auto text-amber-600 dark:text-amber-400">
-                        <HeartHandshake className="w-6 h-6" />
-                      </div>
-                      <div className="font-bold text-lg text-slate-900 dark:text-white">Customized Menus</div>
-                      <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-normal">
-                        Bespoke menu curations tailored to your specific gathering size, palate, and celebration style.
-                      </p>
-                    </div>
-
-                    <div className="bg-white dark:bg-slate-900 p-7 rounded-2xl sm:rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md transition-all text-center space-y-3">
-                      <div className="w-12 h-12 bg-amber-50 dark:bg-amber-950/60 border border-amber-200/50 dark:border-amber-800/50 rounded-xl flex items-center justify-center mx-auto text-amber-600 dark:text-amber-400">
-                        <CheckCircle2 className="w-6 h-6" />
-                      </div>
-                      <div className="font-bold text-lg text-slate-900 dark:text-white">Owner Supervision</div>
-                      <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-normal">
-                        Owned & personally supervised by Sandeep Verma — ensuring uncompromised food quality and service.
-                      </p>
-                    </div>
-                  </div>
-                </section>
-              );
-
-            case "services":
-              return <ServicesSection key={sec.id} services={services} />;
-
-            case "packages":
-              return packages.length > 0 ? (
-                <section key={sec.id} id="packages" className="py-20 px-5 sm:px-8 max-w-7xl mx-auto transition-colors">
-                  <div className="text-center max-w-2xl mx-auto mb-16">
-                    <span className="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">Curated Menus</span>
-                    <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white mt-1">
-                      Featured Catering Packages
-                    </h2>
-                    <p className="text-slate-600 dark:text-slate-400 text-xs sm:text-sm mt-2">
-                      Transparent pricing and customizable meal tiers designed for weddings, family parties, and corporate banquets.
-                    </p>
-                  </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    {packages.map((pkg) => (
-                      <div
-                        key={pkg.id}
-                        className="bg-white dark:bg-slate-900 p-7 sm:p-8 rounded-2xl sm:rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-amber-400/60 dark:hover:border-amber-500/40 transition-all flex flex-col justify-between group"
-                      >
-                        <div>
-                          <span className="text-[11px] font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200/60 dark:border-amber-800/60">
-                            {pkg.category}
-                          </span>
-                          <h3 className="font-bold text-2xl text-slate-900 dark:text-white mt-3 mb-1">{pkg.name}</h3>
-                          <div className="mb-4">
-                            {pkg.pricePerPerson > 0 ? (
-                              pkg.discountType && pkg.discountType !== "none" && pkg.discountValue > 0 ? (
-                                <div className="space-y-1">
-                                  <div className="flex items-baseline gap-2">
-                                    <span className="text-3xl font-bold text-amber-600 dark:text-amber-500">₹{pkg.discountedPrice}</span>
-                                    <span className="text-sm text-slate-400 line-through">₹{pkg.pricePerPerson}</span>
-                                    <span className="text-xs text-slate-500 dark:text-slate-400 font-normal">/ plate</span>
-                                  </div>
-                                  <span className="inline-block text-[10px] font-bold px-2.5 py-0.5 rounded bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60">
-                                    {pkg.discountType === "percentage" ? `${pkg.discountValue}% OFF` : `₹${pkg.discountValue} OFF`}
-                                  </span>
-                                </div>
-                              ) : (
-                                <div className="text-3xl font-bold text-amber-600 dark:text-amber-500">
-                                  ₹{pkg.pricePerPerson} <span className="text-xs font-normal text-slate-500 dark:text-slate-400">/ plate</span>
-                                </div>
-                              )
-                            ) : (
-                              <div className="text-lg font-bold text-amber-600 dark:text-amber-500">
-                                Enquiry-Based Custom Pricing
-                              </div>
-                            )}
-                          </div>
-                          <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-4">{pkg.description}</p>
-                          {pkg.features && (
-                            <div className="p-4 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-100 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
-                              <strong>Includes:</strong> {pkg.features}
-                            </div>
-                          )}
-                        </div>
-                        <a
-                          href="#contact"
-                          className="mt-6 w-full text-center py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-semibold text-xs shadow-sm transition-all active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500"
-                        >
-                          Request Package Quote
-                        </a>
-                      </div>
-                    ))}
-                  </div>
-                </section>
-              ) : null;
-
-            case "videos":
-              return videos.length > 0 ? (
-                <VideoGallerySection key={sec.id} videos={videos} />
-              ) : null;
-
-            case "testimonials":
-              return testimonials.length > 0 ? (
-                <TestimonialsSection key={sec.id} testimonials={testimonials} />
-              ) : null;
-
-            case "gallery":
-              return galleryItems.length > 0 ? (
-                <PhotoGallerySection key={sec.id} galleryItems={galleryItems} />
-              ) : null;
-
-            case "portfolio":
-              return (
-                <section key={sec.id} id="portfolio" className="py-20 px-6 max-w-7xl mx-auto scroll-mt-24">
-                  <DynamicPortfolioSection
-                    initialCategories={categories}
-                    initialFeatured={featuredPortfolios}
-                    initialPortfolios={initialPortfolios}
-                  />
-                </section>
-              );
-
-            case "partners":
-              return <VenuePartnerMarquee key={sec.id} />;
-
-            case "clients":
-              return <ClientLogoMarquee key={sec.id} />;
-
-            case "blogs":
-              if (dbBlogs.length === 0) return null;
-              return (
-                <section key={sec.id} id="blogs" className="py-20 px-6 max-w-7xl mx-auto space-y-12">
-                  <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 max-w-7xl mx-auto border-b border-slate-200/80 dark:border-slate-800 pb-6">
-                    <div className="space-y-2 text-center md:text-left">
-                      <span className="text-xs font-extrabold uppercase tracking-widest text-amber-700 dark:text-amber-400">Event Journal</span>
-                      <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">
-                        Catering Guides & Planning Tips
-                      </h2>
-                    </div>
-                    <Link
-                      href="/blogs"
-                      className="text-amber-800 dark:text-amber-400 hover:text-amber-600 dark:hover:text-amber-300 font-bold text-xs uppercase tracking-wider inline-flex items-center gap-1.5 self-center md:self-end"
-                    >
-                      View All Guides & Articles &rarr;
-                    </Link>
-                  </div>
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    {dbBlogs.map((b) => (
-                      <Link
-                        key={b.id}
-                        href={`/blogs/${b.slug}`}
-                        className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden hover:shadow-md transition-shadow group flex flex-col justify-between"
-                      >
-                        <div>
-                          <div className="h-48 bg-slate-100 dark:bg-slate-800 relative overflow-hidden">
-                            {b.coverImage ? (
-                              <img
-                                src={b.coverImage}
-                                alt={b.title}
-                                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                              />
-                            ) : (
-                              <div className="w-full h-full flex items-center justify-center text-slate-400">
-                                <BookOpen className="w-12 h-12" />
-                              </div>
-                            )}
-                            <span className="absolute top-3 left-3 bg-slate-900/80 backdrop-blur-sm text-white text-[9px] font-bold px-2.5 py-0.5 rounded-full uppercase">
-                              {b.category}
-                            </span>
-                          </div>
-                          <div className="p-6 space-y-3">
-                            <span className="text-[10px] font-bold text-amber-700 dark:text-amber-400 uppercase flex items-center gap-1.5">
-                              <Calendar className="w-3.5 h-3.5" />
-                              {new Date(b.publishDate).toLocaleDateString("en-US", {
-                                month: "short",
-                                day: "numeric",
-                                year: "numeric",
-                              })}
-                            </span>
-                            <h3 className="font-bold text-lg text-slate-900 dark:text-white leading-snug line-clamp-2 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">
-                              {b.title}
-                            </h3>
-                            <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed line-clamp-3">
-                              {b.excerpt || b.content}
-                            </p>
-                          </div>
-                        </div>
-                        <div className="p-6 pt-0 text-amber-600 dark:text-amber-400 font-bold text-xs uppercase tracking-wider group-hover:underline">
-                          Read Guide &rarr;
-                        </div>
-                      </Link>
-                    ))}
-                  </div>
-                </section>
-              );
-
-            case "faqs":
-              return <FaqSection key={sec.id} />;
-
-            case "cta":
-              return (
-                <section key={sec.id} id="cta" className="py-16 px-5 sm:px-8 max-w-7xl mx-auto">
-                  {advertisements.length > 0 && (
-                    <div className="mb-10">
-                      <AdvertisementBanner ads={advertisements} />
-                    </div>
+        {homepageOffers.length > 0 && (
+          <div className="border-b border-stone-200 bg-amber-50/60 dark:border-stone-800 dark:bg-stone-900">
+            <div className="wrap py-3 space-y-1">
+              {homepageOffers.map((offer) => (
+                <div key={offer.id} className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4 text-sm">
+                  <p className="text-stone-800 dark:text-stone-200">{stripEmoji(offer.text)}</p>
+                  {offer.redirectUrl && (
+                    <a href={offer.redirectUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-medium text-stone-900 dark:text-white hover:underline underline-offset-4">
+                      View offer <ArrowRight className="h-4 w-4" />
+                    </a>
                   )}
-                  <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-950 via-slate-900 to-amber-950 p-8 sm:p-12 lg:p-16 text-white text-center shadow-xl border border-amber-500/20">
-                    <div className="absolute -top-24 -right-24 w-72 h-72 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
-                    <div className="absolute -bottom-24 -left-24 w-72 h-72 bg-amber-600/10 rounded-full blur-3xl pointer-events-none" />
-                    <div className="relative z-10 max-w-2xl mx-auto space-y-4">
-                      <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-400/30">
-                        ✨ Unmatched Hospitality & Authentic Taste
-                      </span>
-                      <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white">
-                        Let’s Plan Your Next Celebration
-                      </h2>
-                      <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-xl mx-auto">
-                        Tell us about your event, guest count and requirements. Our team will help you plan the right catering and event arrangements.
-                      </p>
-                      <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
-                        <a
-                          href="#contact"
-                          className="w-full sm:w-auto inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-amber-500 px-8 py-3.5 text-sm font-bold text-white shadow-lg shadow-amber-500/25 transition hover:bg-amber-600 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500"
-                        >
-                          Request a Free Quote
-                          <span aria-hidden="true">→</span>
-                        </a>
-                        {phone && (
-                          <a
-                            href={`tel:${phone.replace(/[^0-9+]/g, "")}`}
-                            className="w-full sm:w-auto inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/10 backdrop-blur-sm px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-white/20 active:scale-95"
-                          >
-                            <Phone className="w-4 h-4 text-amber-400" />
-                            <span>Call: {phone}</span>
-                          </a>
-                        )}
-                      </div>
-                    </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {homeSections
+          .filter((sec) => sec.isEnabled)
+          .map((sec) => {
+            switch (sec.sectionType) {
+              case "hero":
+                return (
+                  <div key={sec.id}>
+                    <HeroSection hero={hero} phone={phone} whatsapp={whatsapp} />
                   </div>
-                </section>
-              );
+                );
 
-            case "contact":
-              const displayPhone = contactSettings?.phone || phone;
-              const displayEmail = contactSettings?.email || email;
-              const displayAddress = contactSettings?.address || address;
-
-              return (
-                <section key={sec.id} id="contact" className="py-20 px-5 sm:px-8 max-w-7xl mx-auto scroll-mt-24">
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-                    {/* Info */}
-                    <div className="lg:col-span-5 space-y-8">
-                      <div>
-                        <span className="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
-                          {contactSettings?.sectionTitle || "Get In Touch"}
-                        </span>
-                        <h2 className="text-3xl font-bold text-slate-900 dark:text-white mt-1">
-                          {contactSettings?.sectionHeading || "Plan Your Event With Us"}
-                        </h2>
+              case "about":
+                return (
+                  <section key={sec.id} id="about" className="section border-t border-stone-200 dark:border-stone-800">
+                    <div className="wrap">
+                      <div className="max-w-2xl">
+                        <h2 className="h2">{aboutTitle}</h2>
+                        <p className="lead mt-4">{aboutSubtitle}</p>
                       </div>
- 
-                      <div className="space-y-6">
-                        {displayPhone && (
-                          <div className="flex items-start gap-4">
-                            <div className="p-3 bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-400 rounded-2xl border border-amber-200/50 dark:border-amber-800/50">
-                              <Phone className="w-6 h-6" />
-                            </div>
-                            <div>
-                              <div className="font-bold text-sm text-slate-900 dark:text-white">Phone / WhatsApp</div>
-                              <a href={`tel:${displayPhone.replace(/[^0-9+]/g, "")}`} className="text-sm font-semibold text-amber-700 dark:text-amber-400 hover:underline">
-                                {displayPhone}
-                              </a>
-                            </div>
+                      <div className="mt-9 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+                        {whyUs.map(({ Icon, title, text }) => (
+                          <div key={title}>
+                            <Icon className="h-6 w-6 text-amber-700" />
+                            <h3 className="h3 mt-4">{title}</h3>
+                            <p className="body-sm mt-2">{text}</p>
                           </div>
-                        )}
- 
-                        {displayEmail && (
-                          <div className="flex items-start gap-4">
-                            <div className="p-3 bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-400 rounded-2xl border border-amber-200/50 dark:border-amber-800/50">
-                              <Mail className="w-6 h-6" />
-                            </div>
-                            <div>
-                              <div className="font-bold text-sm text-slate-900 dark:text-white">Email Address</div>
-                              <a href={`mailto:${displayEmail}`} className="text-sm font-semibold text-amber-700 dark:text-amber-400 hover:underline">
-                                {displayEmail}
-                              </a>
-                            </div>
-                          </div>
-                        )}
- 
-                        {displayAddress && (
-                          <div className="flex items-start gap-4">
-                            <div className="p-3 bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 rounded-2xl border border-emerald-200/50 dark:border-emerald-800/50">
-                              <MapPin className="w-6 h-6" />
-                            </div>
-                            <div>
-                              <div className="font-bold text-sm text-slate-900 dark:text-white">Location</div>
-                              <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">{displayAddress}</p>
-                            </div>
-                          </div>
-                        )}
+                        ))}
                       </div>
                     </div>
- 
-                    {/* Public Form Component */}
-                    <div className="lg:col-span-7">
-                      <PublicForm 
-                        whatsappNumber={whatsapp} 
-                        availableServices={services} 
-                        settings={contactSettings}
+                  </section>
+                );
+
+              case "services":
+                return <ServicesSection key={sec.id} services={services} />;
+
+              case "packages":
+                return packages.length > 0 ? (
+                  <section key={sec.id} id="packages" className="section border-t border-stone-200 dark:border-stone-800">
+                    <div className="wrap">
+                      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+                        <div className="max-w-2xl">
+                          <h2 className="h2">Featured catering packages</h2>
+                          <p className="lead mt-4">Transparent pricing and customisable meal tiers for weddings, family parties and corporate banquets.</p>
+                        </div>
+                        <Link href="/packages" className="btn-ghost shrink-0">
+                          All packages <ArrowRight className="h-4 w-4" />
+                        </Link>
+                      </div>
+
+                      <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                        {packages.map((pkg) => (
+                          <div key={pkg.id} className="flex flex-col rounded-xl border border-stone-200 bg-white p-7 dark:border-stone-800 dark:bg-stone-900">
+                            <h3 className="h3 text-xl">{pkg.name}</h3>
+                            <div className="mt-4">
+                              {pkg.pricePerPerson > 0 ? (
+                                pkg.discountType && pkg.discountType !== "none" && pkg.discountValue > 0 ? (
+                                  <>
+                                    <div className="flex items-baseline gap-2">
+                                      <span className="text-3xl font-semibold tracking-tight">₹{pkg.discountedPrice}</span>
+                                      <span className="text-sm text-stone-400 line-through">₹{pkg.pricePerPerson}</span>
+                                      <span className="text-sm text-stone-500">per plate</span>
+                                    </div>
+                                    <p className="mt-1 text-sm font-medium text-amber-700">
+                                      {pkg.discountType === "percentage" ? `${pkg.discountValue}% off` : `₹${pkg.discountValue} off`}
+                                    </p>
+                                  </>
+                                ) : (
+                                  <div className="flex items-baseline gap-2">
+                                    <span className="text-3xl font-semibold tracking-tight">₹{pkg.pricePerPerson}</span>
+                                    <span className="text-sm text-stone-500">per plate</span>
+                                  </div>
+                                )
+                              ) : (
+                                <p className="text-lg font-medium">Custom pricing on enquiry</p>
+                              )}
+                            </div>
+                            <p className="body-sm mt-4">{pkg.description}</p>
+                            {pkg.features && (
+                              <p className="body-sm mt-4 border-t border-stone-100 pt-4 dark:border-stone-800">
+                                <span className="font-medium text-stone-900 dark:text-white">Includes: </span>
+                                {pkg.features}
+                              </p>
+                            )}
+                            <div className="mt-auto pt-6">
+                              <a href="#contact" className="btn-secondary w-full">
+                                Request a quote
+                              </a>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </section>
+                ) : null;
+
+              case "videos":
+                return videos.length > 0 ? <VideoGallerySection key={sec.id} videos={videos} /> : null;
+
+              case "testimonials":
+                return testimonials.length > 0 ? <TestimonialsSection key={sec.id} testimonials={testimonials} /> : null;
+
+              case "gallery":
+                return galleryItems.length > 0 ? <PhotoGallerySection key={sec.id} galleryItems={galleryItems} /> : null;
+
+              case "portfolio":
+                return (
+                  <section key={sec.id} id="portfolio" className="section scroll-mt-24 border-t border-stone-200 dark:border-stone-800">
+                    <div className="wrap">
+                      <DynamicPortfolioSection
+                        initialCategories={categories}
+                        initialFeatured={featuredPortfolios}
+                        initialPortfolios={initialPortfolios}
                       />
                     </div>
-                  </div>
-                </section>
-              );
+                  </section>
+                );
 
-            case "footer":
-              return null;
+              case "partners":
+                return <VenuePartnerMarquee key={sec.id} />;
 
-            default:
-              return null;
-          }
-        })}
+              case "clients":
+                return <ClientLogoMarquee key={sec.id} />;
+
+              case "blogs":
+                if (dbBlogs.length === 0) return null;
+                return (
+                  <section key={sec.id} id="blogs" className="section border-t border-stone-200 dark:border-stone-800">
+                    <div className="wrap">
+                      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+                        <h2 className="h2 max-w-xl">Catering guides and planning tips</h2>
+                        <Link href="/blogs" className="btn-ghost shrink-0">
+                          All articles <ArrowRight className="h-4 w-4" />
+                        </Link>
+                      </div>
+                      <div className="mt-8 grid gap-10 md:grid-cols-3">
+                        {dbBlogs.map((b) => (
+                          <Link key={b.id} href={`/blogs/${b.slug}`} className="group block">
+                            <div className="relative aspect-[3/2] overflow-hidden rounded-xl bg-stone-200 dark:bg-stone-800">
+                              {b.coverImage ? (
+                                <img
+                                  src={b.coverImage}
+                                  alt={b.title}
+                                  loading="lazy"
+                                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                                />
+                              ) : (
+                                <div className="flex h-full w-full items-center justify-center text-stone-400">
+                                  <BookOpen className="h-10 w-10" />
+                                </div>
+                              )}
+                            </div>
+                            <p className="mt-4 text-sm text-stone-500">
+                              {b.category} · {new Date(b.publishDate).toLocaleDateString("en-IN", { month: "short", day: "numeric", year: "numeric" })}
+                            </p>
+                            <h3 className="mt-1 text-lg font-semibold leading-snug tracking-tight line-clamp-2 group-hover:text-amber-700 transition-colors">{b.title}</h3>
+                            <p className="body-sm mt-2 line-clamp-3">{b.excerpt || b.content}</p>
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  </section>
+                );
+
+              case "faqs":
+                return <FaqSection key={sec.id} />;
+
+              case "cta":
+                return (
+                  <section key={sec.id} id="cta" className="section border-t border-stone-200 dark:border-stone-800">
+                    <div className="wrap">
+                      {advertisements.length > 0 && (
+                        <div className="mb-8">
+                          <AdvertisementBanner ads={advertisements} />
+                        </div>
+                      )}
+                      <div className="rounded-2xl bg-stone-900 px-8 py-14 text-white sm:px-14 sm:py-16">
+                        <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-balance max-w-xl">Let’s plan your next celebration</h2>
+                        <p className="mt-4 max-w-xl text-lg leading-relaxed text-stone-300">
+                          Tell us about your event, guest count and requirements. We will help you plan the right catering and arrangements.
+                        </p>
+                        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                          <a href="#contact" className="btn bg-white text-stone-900 hover:bg-stone-200">
+                            Request a free quote
+                          </a>
+                          {phone && (
+                            <a href={telHref(phone)} className="btn border border-white/25 text-white hover:bg-white/10">
+                              <Phone className="h-4 w-4" /> {phone}
+                            </a>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  </section>
+                );
+
+              case "contact": {
+                const displayPhone = contactSettings?.phone || phone;
+                const displayEmail = contactSettings?.email || email;
+                const displayAddress = contactSettings?.address || address;
+                return (
+                  <section key={sec.id} id="contact" className="section scroll-mt-24 border-t border-stone-200 dark:border-stone-800">
+                    <div className="wrap grid gap-14 lg:grid-cols-12">
+                      <div className="lg:col-span-5">
+                        <h2 className="h2">{contactSettings?.sectionHeading || "Plan your event with us"}</h2>
+                        <p className="lead mt-4">Share a few details and we will get back to you with a plan and quote.</p>
+                        <dl className="mt-8 space-y-6">
+                          {displayPhone && (
+                            <div className="flex items-start gap-4">
+                              <Phone className="mt-0.5 h-5 w-5 text-amber-700" />
+                              <div>
+                                <dt className="text-sm text-stone-500">Phone / WhatsApp</dt>
+                                <dd><a href={telHref(displayPhone)} className="font-medium hover:underline underline-offset-4">{displayPhone}</a></dd>
+                              </div>
+                            </div>
+                          )}
+                          {displayEmail && (
+                            <div className="flex items-start gap-4">
+                              <Mail className="mt-0.5 h-5 w-5 text-amber-700" />
+                              <div>
+                                <dt className="text-sm text-stone-500">Email</dt>
+                                <dd><a href={`mailto:${displayEmail}`} className="font-medium hover:underline underline-offset-4">{displayEmail}</a></dd>
+                              </div>
+                            </div>
+                          )}
+                          {displayAddress && (
+                            <div className="flex items-start gap-4">
+                              <MapPin className="mt-0.5 h-5 w-5 text-amber-700" />
+                              <div>
+                                <dt className="text-sm text-stone-500">Location</dt>
+                                <dd className="font-medium">{displayAddress}</dd>
+                              </div>
+                            </div>
+                          )}
+                        </dl>
+                      </div>
+                      <div className="lg:col-span-7">
+                        <PublicForm whatsappNumber={whatsapp} availableServices={services} settings={contactSettings} />
+                      </div>
+                    </div>
+                  </section>
+                );
+              }
+
+              default:
+                return null;
+            }
+          })}
       </main>
       <Footer />
     </div>

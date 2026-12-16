@@ -16,7 +16,7 @@ import {
   ExternalLink,
   Save,
   Download,
-} from "lucide-react";
+} from "@/components/icons";
 
 export default function LeadManagementPage() {
   const [leads, setLeads] = useState<any[]>([]);

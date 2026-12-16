@@ -15,7 +15,7 @@ import {
   Images,
   FolderKanban,
   CheckCircle2,
-} from "lucide-react";
+} from "@/components/icons";
 import { PortfolioCategoryData } from "@/types/portfolio";
 
 export default function NewPortfolioPage() {

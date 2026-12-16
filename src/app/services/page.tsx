@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Header } from "@/components/Header";
+import { JsonLd } from "@/components/JsonLd";
 import { Footer } from "@/components/Footer";
 import { PublicForm } from "@/components/PublicForm";
-import { Utensils, Sparkles, Music, MapPin, CheckCircle2, ArrowRight } from "lucide-react";
+import { Utensils, Sparkles, Music, ArrowRight } from "@/components/icons";
 import { BUSINESS_CONFIG } from "@/lib/config";
 
 export const metadata: Metadata = {
@@ -56,65 +57,46 @@ export default function ServicesPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col justify-between">
+    <div className="min-h-screen flex flex-col">
+      <JsonLd crumbs={[["Services", "/services"]]} service="Catering, decoration, sound, lighting and end-to-end event management across Delhi NCR." />
       <Header />
-      <main className="flex-1 max-w-7xl mx-auto px-6 py-24 sm:py-28 space-y-16">
-        <div className="text-center max-w-3xl mx-auto space-y-4">
-          <span className="text-xs font-bold uppercase tracking-widest text-amber-600 dark:text-amber-400 bg-amber-500/10 px-3.5 py-1.5 rounded-full border border-amber-500/20">
-            End-To-End Event Capabilities
-          </span>
-          <h1 className="text-4xl sm:text-5xl font-black text-slate-900 dark:text-white">
-            Our Catering & Event Services
-          </h1>
-          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+      <main className="flex-1">
+        <section className="wrap pt-10 pb-8 sm:pt-14">
+          <h1 className="h1 max-w-3xl">Catering and event services</h1>
+          <p className="lead mt-4 max-w-2xl">
             {BUSINESS_CONFIG.foodPositioning} Serving {BUSINESS_CONFIG.canonicalServiceAreas}.
           </p>
-        </div>
+        </section>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {serviceList.map((s, idx) => {
-            const Icon = s.icon;
-            return (
-              <div
-                key={idx}
-                className="bg-white dark:bg-slate-900 rounded-3xl p-8 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-lg hover:border-amber-500/40 transition-all flex flex-col justify-between group"
-              >
-                <div className="space-y-4">
-                  <div className="w-12 h-12 rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center">
-                    <Icon className="w-6 h-6" />
-                  </div>
-                  <h2 className="text-xl font-bold text-slate-900 dark:text-white group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">
-                    {s.title}
+        <section className="wrap pb-10 sm:pb-14">
+          <div className="grid gap-x-8 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
+            {serviceList.map((s) => {
+              const Icon = s.icon;
+              return (
+                <div key={s.title} className="flex flex-col border-t border-stone-200 pt-6 dark:border-stone-800">
+                  <Icon className="h-6 w-6 text-amber-700" />
+                  <h2 className="h3 mt-4">
+                    <Link href={s.link} className="hover:text-amber-700 transition-colors">{s.title}</Link>
                   </h2>
-                  <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                    {s.desc}
-                  </p>
-                </div>
-                <div className="pt-6 mt-6 border-t border-slate-100 dark:border-slate-800">
-                  <Link
-                    href={s.link}
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-600 dark:text-amber-400 group-hover:gap-2 transition-all"
-                  >
-                    View Details & Packages <ArrowRight className="w-4 h-4" />
+                  <p className="body-sm mt-2 mb-5">{s.desc}</p>
+                  <Link href={s.link} className="mt-auto inline-flex items-center gap-1.5 text-sm font-medium text-stone-900 hover:text-amber-700 dark:text-white transition-colors">
+                    View details <ArrowRight className="h-4 w-4" />
                   </Link>
                 </div>
-              </div>
-            );
-          })}
-        </div>
+              );
+            })}
+          </div>
+        </section>
 
-        {/* Contact/Quote Section */}
-        <section id="contact" className="bg-white dark:bg-slate-900 rounded-3xl p-8 sm:p-12 border border-slate-200 dark:border-slate-800 shadow-sm">
-          <div className="max-w-2xl mx-auto space-y-6">
-            <div className="text-center space-y-2">
-              <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
-                Request a Custom Quote
-              </h2>
-              <p className="text-xs text-slate-500">
-                Share your event details and our event manager will get back to you with custom options.
-              </p>
+        <section id="contact" className="section scroll-mt-24 border-t border-stone-200 dark:border-stone-800">
+          <div className="wrap grid gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <h2 className="h2">Request a custom quote</h2>
+              <p className="lead mt-4">Share your event details and our event manager will get back to you with options.</p>
             </div>
-            <PublicForm />
+            <div className="lg:col-span-7">
+              <PublicForm />
+            </div>
           </div>
         </section>
       </main>

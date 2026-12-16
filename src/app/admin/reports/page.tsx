@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { BarChart3, Download, Users, UtensilsCrossed, HelpCircle, BookOpen, Layers, Image as ImageIcon, Loader2 } from "lucide-react";
+import { BarChart3, Download, Users, UtensilsCrossed, HelpCircle, BookOpen, Layers, Image as ImageIcon, Loader2 } from "@/components/icons";
 
 export default function ReportsPage() {
   const [stats, setStats] = useState<any>(null);

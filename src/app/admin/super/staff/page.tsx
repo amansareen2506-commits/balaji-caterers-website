@@ -13,7 +13,7 @@ import {
   Loader2,
   AlertCircle,
   CheckCircle2,
-} from "lucide-react";
+} from "@/components/icons";
 
 export default function StaffManagementPage() {
   const [users, setUsers] = useState<any[]>([]);

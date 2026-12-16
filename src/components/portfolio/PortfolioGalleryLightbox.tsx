@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, ChevronLeft, ChevronRight, Maximize2 } from "lucide-react";
+import { X, ChevronLeft, ChevronRight, Maximize2 } from "@/components/icons";
 
 interface PortfolioGalleryLightboxProps {
   images: string[];
@@ -42,15 +42,15 @@ export function PortfolioGalleryLightbox({ images, title }: PortfolioGalleryLigh
               setSelectedIndex(idx);
               setLightboxOpen(true);
             }}
-            className="group relative h-40 sm:h-48 rounded-2xl overflow-hidden bg-slate-100 cursor-pointer border border-slate-200 shadow-sm hover:shadow-md transition-all"
+            className="group relative h-40 sm:h-48 rounded-xl overflow-hidden bg-stone-100 cursor-pointer border border-stone-200 transition-all"
           >
             <img
               src={imgUrl}
               alt={`${title} photo ${idx + 1}`}
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
             />
-            <div className="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-              <span className="p-2.5 rounded-full bg-white/20 backdrop-blur-md text-white border border-white/30">
+            <div className="absolute inset-0 bg-stone-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+              <span className="text-white">
                 <Maximize2 className="w-5 h-5" />
               </span>
             </div>
@@ -65,7 +65,7 @@ export function PortfolioGalleryLightbox({ images, title }: PortfolioGalleryLigh
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-xl flex items-center justify-center p-4"
+            className="fixed inset-0 z-50 bg-stone-950/90 flex items-center justify-center p-4"
           >
             {/* Close Button */}
             <button
@@ -77,7 +77,7 @@ export function PortfolioGalleryLightbox({ images, title }: PortfolioGalleryLigh
             </button>
 
             {/* Counter */}
-            <div className="absolute top-6 left-6 text-white text-xs font-bold uppercase tracking-wider bg-white/10 px-4 py-2 rounded-full border border-white/10">
+            <div className="absolute top-6 left-6 text-white/80 text-xs">
               {selectedIndex + 1} / {total} Photos
             </div>
 
@@ -113,7 +113,7 @@ export function PortfolioGalleryLightbox({ images, title }: PortfolioGalleryLigh
               <img
                 src={images[selectedIndex]}
                 alt={`${title} - photo ${selectedIndex + 1}`}
-                className="max-w-full max-h-[80vh] object-contain rounded-2xl shadow-2xl border border-white/10"
+                className="max-w-full max-h-[80vh] object-contain rounded-xl border border-white/10"
               />
             </motion.div>
           </motion.div>

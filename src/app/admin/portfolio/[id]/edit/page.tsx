@@ -13,7 +13,7 @@ import {
   Save,
   Tag,
   FolderKanban,
-} from "lucide-react";
+} from "@/components/icons";
 import { PortfolioCategoryData } from "@/types/portfolio";
 
 export default function EditPortfolioPage() {

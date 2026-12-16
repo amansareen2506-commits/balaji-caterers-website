@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Upload, Plus, Trash2, Loader2, Image as ImageIcon, CheckCircle2 } from "lucide-react";
+import { Upload, Plus, Trash2, Loader2, Image as ImageIcon, CheckCircle2 } from "@/components/icons";
 
 export default function GalleryAdminPage() {
   const [items, setItems] = useState<any[]>([]);

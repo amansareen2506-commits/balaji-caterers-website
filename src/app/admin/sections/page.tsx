@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ListOrdered, ArrowUp, ArrowDown, Eye, EyeOff, Loader2, CheckCircle2, AlertCircle, Copy, Trash2 } from "lucide-react";
+import { ListOrdered, ArrowUp, ArrowDown, Eye, EyeOff, Loader2, CheckCircle2, AlertCircle, Copy, Trash2 } from "@/components/icons";
 
 export default function SectionsAdminPage() {
   const [sections, setSections] = useState<any[]>([]);

@@ -4,7 +4,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { PublicForm } from "@/components/PublicForm";
 import { prisma } from "@/lib/prisma";
-import { Sparkles, Phone, MessageCircle, CheckCircle2, MapPin, Star } from "lucide-react";
+import { Sparkles, Phone, MessageCircle, CheckCircle2, MapPin, Star } from "@/components/icons";
 
 export const metadata: Metadata = {
   title: "Wedding Catering in Dwarka | Verma Caterers & Events",
@@ -105,7 +105,7 @@ export default async function WeddingCateringDwarkaPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
+    <div className="min-h-screen bg-[#FBFAF7] text-stone-900 flex flex-col">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }}
@@ -113,39 +113,34 @@ export default async function WeddingCateringDwarkaPage() {
       <Header />
 
       {/* Breadcrumb Navigation */}
-      <nav aria-label="Breadcrumb" className="bg-slate-100/90 border-b border-slate-200/80 py-2.5 px-6 text-xs text-slate-500 pt-24">
-        <div className="max-w-6xl mx-auto flex items-center gap-2">
+      <nav aria-label="Breadcrumb" className="wrap pt-6 text-sm text-stone-500"><div className="flex items-center gap-2">
           <Link href="/" className="hover:text-amber-700 transition-colors">Home</Link>
-          <span className="text-slate-400">/</span>
-          <span className="text-slate-800 font-bold">Wedding Catering Dwarka</span>
+          <span className="text-stone-400">/</span>
+          <span className="text-stone-900 font-medium">Wedding Catering Dwarka</span>
         </div>
       </nav>
 
-      <main className="flex-grow pb-16">
+      <main className="flex-grow pb-10">
         {/* Hero Banner */}
-        <section className="bg-gradient-to-br from-amber-900 via-slate-900 to-amber-950 text-white py-16 px-6 relative overflow-hidden">
-          <div className="max-w-6xl mx-auto space-y-6 text-center lg:text-left relative z-10">
-            <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-bold uppercase tracking-widest">
-              <MapPin className="w-3.5 h-3.5" /> Dwarka, New Delhi
-            </span>
-            <h1 className="text-3xl sm:text-5xl font-bold leading-tight">
+        <section className="wrap pt-6 pb-8 sm:pb-10"><div className="space-y-5 max-w-3xl">
+            <h1 className="h1">
               Royal Wedding Catering Services in Dwarka
             </h1>
-            <p className="text-slate-300 text-sm sm:text-base max-w-3xl leading-relaxed">
+            <p className="lead">
               Elevate your wedding celebration with Dwarka’s most trusted caterers. From authentic North & South Indian royal buffets to live chaat and fusion mocktail counters, we craft unforgettable culinary experiences for your special day.
             </p>
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+            <div className="flex flex-wrap items-center gap-3 pt-2">
               <a
                 href="https://wa.me/919810483544?text=Hello%20Verma%20Caterers!%20I%20want%20to%20enquire%20about%20Wedding%20Catering%20in%20Dwarka."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-6 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm flex items-center gap-2 shadow-lg shadow-emerald-600/30 transition-transform active:scale-95"
+                className="btn-primary h-12"
               >
                 <MessageCircle className="w-4 h-4" /> WhatsApp Enquiry
               </a>
               <a
                 href="tel:+919810483544"
-                className="px-6 py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-sm flex items-center gap-2 shadow-lg shadow-amber-500/30 transition-transform active:scale-95"
+                className="btn-secondary h-12"
               >
                 <Phone className="w-4 h-4" /> Call +91 98104 83544
               </a>
@@ -154,18 +149,18 @@ export default async function WeddingCateringDwarkaPage() {
         </section>
 
         {/* Content Section */}
-        <section className="max-w-6xl mx-auto px-6 py-16 grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <section className="wrap py-8 sm:py-10 grid grid-cols-1 lg:grid-cols-12 gap-10 border-t border-stone-200">
           <div className="lg:col-span-7 space-y-8">
             <div>
-              <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 mb-4">
+              <h2 className="h2 mb-4">
                 Why Choose Verma Caterers for Marriage Functions in Dwarka?
               </h2>
-              <p className="text-slate-600 text-sm leading-relaxed mb-4">
+              <p className="body-sm mb-4">
                 Planning a wedding in Dwarka requires attention to authentic regional flavors, impeccable hygiene, and prompt service. Verma Caterers brings over 15 years of culinary expertise, offering tailormade vegetarian and multi-cuisine wedding packages across Dwarka Sectors 1 to 24, Palam, and Janakpuri.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4">
               {[
                 "100% Pure Veg & Pure Desi Ghee Options",
                 "Live Chaat, Dosa, & Global Fusion Stalls",
@@ -174,19 +169,19 @@ export default async function WeddingCateringDwarkaPage() {
                 "Hygiene Certified Chefs & Uniformed Servers",
                 "Customized Menus for 50 to 2000+ Guests"
               ].map((feat, idx) => (
-                <div key={idx} className="flex items-start gap-3 p-4 bg-white rounded-2xl border border-slate-200 shadow-sm">
-                  <CheckCircle2 className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
-                  <span className="text-xs font-semibold text-slate-800">{feat}</span>
+                <div key={idx} className="flex items-start gap-3">
+                  <CheckCircle2 className="w-5 h-5 text-amber-700 flex-shrink-0 mt-0.5" />
+                  <span className="text-sm text-stone-700">{feat}</span>
                 </div>
               ))}
             </div>
 
             {/* Menu Highlights */}
-            <div className="bg-amber-500/10 p-6 rounded-3xl border border-amber-500/20 space-y-3">
-              <div className="text-lg font-bold text-amber-800">
+            <div className="border-t border-stone-200 pt-6 space-y-3">
+              <div className="h3">
                 Popular Dwarka Wedding Menu Highlights
               </div>
-              <ul className="text-xs text-slate-700 space-y-2 list-disc pl-4 leading-relaxed">
+              <ul className="text-sm text-stone-700 space-y-2 list-disc pl-5 leading-relaxed">
                 <li><strong>Starters:</strong> Paneer Tikka, Hara Bhara Kabab, Spring Rolls, Dahi Ke Kebab & Mocktails</li>
                 <li><strong>Main Course:</strong> Dal Makhani, Paneer Butter Masala, Malai Kofta, Mix Veg, Kashmiri Pulao & Assorted Naans</li>
                 <li><strong>Desserts:</strong> Hot Gulab Jamun, Moong Dal Halwa, Rabri Jalebi & Live Ice Cream Counters</li>
@@ -194,25 +189,25 @@ export default async function WeddingCateringDwarkaPage() {
             </div>
 
             {/* Cross-Link Explore Packages & Guides */}
-            <div className="p-6 bg-white rounded-3xl border border-slate-200/80 shadow-sm space-y-3">
-              <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider">
+            <div className="border-t border-stone-200 pt-6 space-y-3">
+              <h3 className="h3">
                 Explore Catering Menus & Regional Guides
               </h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
+              <p className="body-sm">
                 Planning your wedding across different venues in Delhi NCR? Review our per-plate pricing in our{" "}
-                <Link href="/packages" className="text-amber-800 font-semibold underline hover:text-amber-600">
+                <Link href="/packages" className="font-medium underline underline-offset-2 hover:text-amber-700">
                   Catering Packages
                 </Link>
                 , read our expert{" "}
-                <Link href="/blogs/wedding-catering-menu-guide-dwarka" className="text-amber-800 font-semibold underline hover:text-amber-600">
+                <Link href="/blogs/wedding-catering-menu-guide-dwarka" className="font-medium underline underline-offset-2 hover:text-amber-700">
                   Dwarka Wedding Menu Guide
                 </Link>
                 , or view luxury setups for{" "}
-                <Link href="/wedding-catering-gurugram" className="text-amber-800 font-semibold underline hover:text-amber-600">
+                <Link href="/wedding-catering-gurugram" className="font-medium underline underline-offset-2 hover:text-amber-700">
                   Wedding Catering in Gurugram
                 </Link>{" "}
                 and{" "}
-                <Link href="/catering-services-delhi-ncr" className="text-amber-800 font-semibold underline hover:text-amber-600">
+                <Link href="/catering-services-delhi-ncr" className="font-medium underline underline-offset-2 hover:text-amber-700">
                   Delhi NCR Catering Services
                 </Link>.
               </p>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Megaphone, X, ArrowRight } from "lucide-react";
+import { X, ArrowRight } from "@/components/icons";
 
 export function AlertTickerMarquee() {
   const [alerts, setAlerts] = useState<any[]>([]);
@@ -20,63 +20,28 @@ export function AlertTickerMarquee() {
 
   if (closed || alerts.length === 0) return null;
 
-  // Use the styling of the highest priority active alert
-  const primaryAlert = alerts[0];
-  const bgColor = primaryAlert.bgColor || "#f59e0b";
-  const textColor = primaryAlert.textColor || "#ffffff";
-  const baseSpeed = primaryAlert.speed || 30;
-
-  // Calculate speed: if more alerts, increase duration to keep it readable
-  const scrollSpeed = baseSpeed * (alerts.length * 0.8);
-
-  // Duplicate items for seamless infinite marquee loop
-  const marqueeItems = [...alerts, ...alerts, ...alerts];
+  const scrollSpeed = (alerts[0].speed || 30) * (alerts.length * 0.8);
+  const items = [...alerts, ...alerts, ...alerts]; // repeated for a seamless loop
 
   return (
-    <div
-      className="relative w-full overflow-hidden text-xs py-2 px-8 flex items-center gap-3 font-semibold select-none border-b border-black/5 z-50 transition-all duration-300"
-      style={{ backgroundColor: bgColor, color: textColor }}
-    >
-      {/* Ticker Icon & Title */}
-      <div 
-        className="flex-shrink-0 flex items-center gap-1.5 z-10 pl-2 shadow-sm rounded-md" 
-        style={{ backgroundColor: bgColor }}
-      >
-        <Megaphone className="w-3.5 h-3.5 animate-pulse text-current" />
-        <span className="text-[9px] uppercase font-extrabold tracking-wider bg-black/10 px-2 py-0.5 rounded text-current">
-          Special Offer
-        </span>
-      </div>
-
-      {/* Smooth scrolling Marquee container */}
-      <div className="flex-1 overflow-hidden relative w-full flex items-center">
-        <div
-          className="whitespace-nowrap inline-block animate-marquee hover:[animation-play-state:paused] cursor-pointer"
-          style={{
-            animation: `marqueeAnim ${scrollSpeed}s linear infinite`,
-          }}
-        >
-          {marqueeItems.map((item, idx) => {
-            const displayContent = (
-              <span className="inline-flex items-center gap-1 hover:opacity-85 transition-opacity">
-                <span>{item.text}</span>
-                {item.redirectUrl && <ArrowRight className="w-3 h-3 inline-block" />}
+    <div role="region" aria-label="Announcements" className="relative flex w-full items-center overflow-hidden border-b border-amber-200/70 bg-amber-50 text-sm text-stone-800 dark:border-stone-800 dark:bg-stone-900 dark:text-stone-200">
+      <div className="relative flex h-9 flex-1 items-center overflow-hidden pr-12">
+        <div className="inline-block whitespace-nowrap hover:[animation-play-state:paused]" style={{ animation: `marqueeAnim ${scrollSpeed}s linear infinite` }}>
+          {items.map((item, idx) => {
+            const content = (
+              <span className="inline-flex items-center gap-1.5">
+                {item.text}
+                {item.redirectUrl && <ArrowRight className="h-3.5 w-3.5" />}
               </span>
             );
-
             return (
-              <span key={`${item.id}-${idx}`} className="inline-block mx-10 text-current">
+              <span key={`${item.id}-${idx}`} className="mx-10 inline-block">
                 {item.redirectUrl ? (
-                  <a
-                    href={item.redirectUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:underline text-current"
-                  >
-                    {displayContent}
+                  <a href={item.redirectUrl} target="_blank" rel="noopener noreferrer" className="hover:underline underline-offset-4">
+                    {content}
                   </a>
                 ) : (
-                  displayContent
+                  content
                 )}
               </span>
             );
@@ -84,30 +49,15 @@ export function AlertTickerMarquee() {
         </div>
       </div>
 
-      {/* Dismiss Button */}
       <button
         onClick={() => setClosed(true)}
-        className="absolute right-3 top-1/2 -translate-y-1/2 hover:scale-110 active:scale-95 transition-transform bg-black/10 hover:bg-black/20 p-1.5 rounded-full z-10 text-current"
-        title="Dismiss Alerts"
+        aria-label="Dismiss announcements"
+        className="absolute right-0 top-0 flex h-9 w-11 items-center justify-center bg-amber-50 text-stone-500 hover:text-stone-900 dark:bg-stone-900"
       >
-        <X className="w-3 h-3 text-current" />
+        <X className="h-4 w-4" />
       </button>
 
-      {/* Infinite marquee CSS */}
-      <style
-        dangerouslySetInnerHTML={{
-          __html: `
-            @keyframes marqueeAnim {
-              0% {
-                transform: translate3d(0, 0, 0);
-              }
-              100% {
-                transform: translate3d(-33.33333%, 0, 0);
-              }
-            }
-          `,
-        }}
-      />
+      <style dangerouslySetInnerHTML={{ __html: "@keyframes marqueeAnim { 0% { transform: translate3d(0,0,0); } 100% { transform: translate3d(-33.33333%,0,0); } }" }} />
     </div>
   );
 }

@@ -1,6 +1,9 @@
 import { MetadataRoute } from "next";
 import { prisma } from "@/lib/prisma";
 
+// refresh hourly so posts/projects added in admin appear without a redeploy
+export const revalidate = 3600;
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://vermacaterersevents.com";
 
@@ -207,6 +210,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   let blogRoutes: MetadataRoute.Sitemap = [];
   try {
     const blogs = await prisma.blogPost.findMany({
+      where: { isActive: true },
       select: { slug: true, updatedAt: true },
     });
 

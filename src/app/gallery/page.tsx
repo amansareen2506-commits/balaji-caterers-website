@@ -4,7 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { FullGalleryClient } from "@/components/FullGalleryClient";
-import { Image as ImageIcon, ChevronRight } from "lucide-react";
+import { Image as ImageIcon, ChevronRight } from "@/components/icons";
 
 export const revalidate = 0; // Fresh content on each request
 
@@ -76,7 +76,7 @@ export default async function GalleryPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8F7F3] dark:bg-slate-950 text-[#111827] dark:text-slate-100 font-sans flex flex-col justify-between transition-colors">
+    <div className="min-h-screen flex flex-col justify-between">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(gallerySchema) }}
@@ -84,33 +84,15 @@ export default async function GalleryPage() {
       <div>
         <Header />
 
-        {/* Hero Banner with Breadcrumbs */}
-        <section className="bg-gradient-to-b from-amber-500/10 via-amber-500/5 to-transparent py-14 sm:py-20 px-6 border-b border-slate-200/60 dark:border-slate-800/80">
-          <div className="max-w-7xl mx-auto text-center space-y-4">
-            {/* Breadcrumbs */}
-            <div className="inline-flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 font-medium">
-              <Link href="/" className="hover:text-amber-600 dark:hover:text-amber-400 transition-colors">
-                Home
-              </Link>
-              <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-              <span className="text-slate-900 dark:text-white font-semibold">Photo Gallery</span>
-            </div>
-
-            <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-semibold bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-400/30 mx-auto">
-              <ImageIcon className="w-3.5 h-3.5" /> Authentic Event Photography
-            </div>
-
-            <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight">
-              Visual Culinary & Banqueting Gallery
-            </h1>
-            <p className="max-w-2xl mx-auto text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed font-normal">
-              Browse our complete collection of catering setups, authentic multi-cuisine live stations, luxury mandap decorations, banquet arrangements, and sound setups across Delhi NCR.
-            </p>
-          </div>
+        <section className="wrap pt-10 pb-4 sm:pt-14">
+          <h1 className="h1 max-w-3xl">Photo gallery</h1>
+          <p className="lead mt-4 max-w-2xl">
+            Catering setups, live stations, mandap decorations, banquet arrangements and sound setups across Delhi NCR.
+          </p>
         </section>
 
         {/* Gallery Client Grid */}
-        <main className="py-14 sm:py-16 px-5 sm:px-8 max-w-7xl mx-auto">
+        <main className="wrap py-8 sm:py-10">
           <FullGalleryClient
             galleryItems={galleryItems}
             phone={settings?.phone}

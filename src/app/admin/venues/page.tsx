@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Building2, Plus, Trash2, Edit2, Loader2, CheckCircle2, AlertCircle, Eye, EyeOff, Upload, ExternalLink } from "lucide-react";
+import { Building2, Plus, Trash2, Edit2, Loader2, CheckCircle2, AlertCircle, Eye, EyeOff, Upload, ExternalLink } from "@/components/icons";
 
 export default function VenuesAdminPage() {
   const [venues, setVenues] = useState<any[]>([]);

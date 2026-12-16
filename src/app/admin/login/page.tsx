@@ -4,7 +4,7 @@ import { useState } from "react";
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
-import { Lock, Mail, ShieldAlert, Loader2, ArrowRight } from "lucide-react";
+import { Lock, Mail, ShieldAlert, Loader2, ArrowRight } from "@/components/icons";
 
 export default function AdminLoginPage() {
   const [email, setEmail] = useState("");

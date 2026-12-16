@@ -15,7 +15,7 @@ import {
   ExternalLink,
   ChevronDown,
   ChevronUp,
-} from "lucide-react";
+} from "@/components/icons";
 
 interface Submenu {
   id: string;

@@ -12,7 +12,7 @@ import {
   SlidersHorizontal,
   Phone,
   MessageCircle,
-} from "lucide-react";
+} from "@/components/icons";
 
 export interface GalleryItem {
   id: string;
@@ -95,19 +95,19 @@ export function FullGalleryClient({
   const cleanWa = whatsapp.replace(/[^0-9]/g, "");
 
   return (
-    <div className="space-y-12">
+    <div className="space-y-8">
       {/* Category Pills & Search Bar */}
-      <div className="flex flex-col md:flex-row items-center justify-between gap-4 bg-white dark:bg-slate-900 p-4 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
+      <div className="flex flex-col md:flex-row items-center justify-between gap-4 bg-white dark:bg-stone-900 p-4 rounded-xl border border-stone-200/80 dark:border-stone-800">
         {/* Search Input */}
         <div className="relative w-full md:w-72">
-          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-stone-400" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search setups, catering..."
             aria-label="Search gallery photographs"
-            className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 rounded-2xl py-2.5 pl-10 pr-4 text-xs focus:ring-2 focus:ring-amber-500 focus:outline-none transition-all"
+            className="w-full bg-[#FBFAF7] dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-stone-900 dark:text-white placeholder:text-stone-400 rounded-xl py-2.5 pl-10 pr-4 text-xs focus:ring-2 focus:ring-amber-500 focus:outline-none transition-all"
           />
         </div>
 
@@ -119,8 +119,8 @@ export function FullGalleryClient({
               onClick={() => setActiveCategory(cat)}
               className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all ${
                 activeCategory === cat
-                  ? "bg-amber-500 text-white shadow-sm"
-                  : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 hover:text-amber-600 dark:hover:text-amber-400"
+                  ? "bg-stone-900 text-white dark:bg-white dark:text-stone-900 "
+                  : "bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300 hover:bg-stone-200 dark:hover:bg-stone-700 hover:text-amber-700 dark:hover:text-amber-400"
               }`}
             >
               {cat}
@@ -130,16 +130,16 @@ export function FullGalleryClient({
       </div>
 
       {/* Results Count Header */}
-      <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 px-2 font-medium">
+      <div className="flex items-center justify-between text-xs text-stone-500 dark:text-stone-400 px-2 font-medium">
         <span>
           Showing{" "}
-          <strong className="text-slate-900 dark:text-white font-bold">
+          <strong className="text-stone-900 dark:text-white font-bold">
             {filteredItems.length}
           </strong>{" "}
           of {galleryItems.length} authentic photographs
         </span>
         {activeCategory !== "All" && (
-          <span className="bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 px-2.5 py-0.5 rounded-full border border-amber-200/50 dark:border-amber-800/50 text-[11px]">
+          <span className="text-stone-500 dark:text-stone-400 text-xs">
             Filtered by: {activeCategory}
           </span>
         )}
@@ -147,9 +147,9 @@ export function FullGalleryClient({
 
       {/* Gallery Grid */}
       {filteredItems.length === 0 ? (
-        <div className="bg-white dark:bg-slate-900 rounded-3xl p-16 text-center text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-800 max-w-md mx-auto space-y-3">
-          <ImageIcon className="w-12 h-12 mx-auto text-slate-400" />
-          <p className="text-sm font-semibold text-slate-900 dark:text-white">
+        <div className="bg-white dark:bg-stone-900 rounded-xl p-16 text-center text-stone-500 dark:text-stone-400 border border-stone-200 dark:border-stone-800 max-w-md mx-auto space-y-3">
+          <ImageIcon className="w-12 h-12 mx-auto text-stone-400" />
+          <p className="text-sm font-semibold text-stone-900 dark:text-white">
             No photographs match your criteria.
           </p>
           <p className="text-xs">
@@ -160,7 +160,7 @@ export function FullGalleryClient({
               setActiveCategory("All");
               setSearchQuery("");
             }}
-            className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-semibold text-xs transition-colors"
+            className="btn-primary"
           >
             Reset Filters
           </button>
@@ -172,7 +172,7 @@ export function FullGalleryClient({
               <div
                 key={item.id}
                 onClick={() => setLightboxIndex(index)}
-                className="group relative aspect-[4/3] bg-slate-100 dark:bg-slate-900 rounded-2xl sm:rounded-3xl overflow-hidden border border-slate-200/80 dark:border-slate-800 shadow-sm cursor-pointer hover:shadow-xl transition-all duration-300 hover:scale-[1.02]"
+                className="group relative aspect-[4/3] bg-stone-100 dark:bg-stone-900 rounded-xl overflow-hidden border border-stone-200/80 dark:border-stone-800 cursor-pointer transition-all duration-300 hover:scale-[1.02]"
               >
                 <img
                   src={getWebpUrl(item.imageUrl)}
@@ -189,18 +189,13 @@ export function FullGalleryClient({
                 <div className="absolute inset-0 flex flex-col justify-between p-4 sm:p-5 text-white">
                   <button
                     aria-label={`View enlarged photo of ${item.title}`}
-                    className="self-end p-2 rounded-full bg-white/20 backdrop-blur-md opacity-0 group-hover:opacity-100 transition-all hover:bg-white/30 hover:scale-110 active:scale-95"
+                    className="self-end p-2 opacity-0 group-hover:opacity-100 transition-all hover:bg-white/30 hover:scale-110 active:scale-95"
                   >
                     <ZoomIn className="w-4 h-4 text-white" />
                   </button>
 
                   <div className="space-y-1">
-                    {item.category && (
-                      <span className="text-[9px] font-bold tracking-wider uppercase bg-amber-500 text-white px-2 py-0.5 rounded-full inline-block shadow-sm">
-                        {item.category}
-                      </span>
-                    )}
-                    <h3 className="font-bold text-xs sm:text-sm truncate drop-shadow-sm">
+                    <h3 className="font-bold text-xs sm:text-sm truncate drop-">
                       {item.title === "Uploaded Photo" ? `${item.category || "Event"} Celebration` : item.title}
                     </h3>
                   </div>
@@ -213,7 +208,7 @@ export function FullGalleryClient({
             <div className="text-center pt-6">
               <button
                 onClick={() => setVisibleCount((prev) => prev + 24)}
-                className="py-3 px-8 rounded-full bg-slate-900 dark:bg-slate-850 hover:bg-amber-500 text-white font-bold text-xs uppercase tracking-wider transition-colors shadow-md"
+                className="btn-primary"
               >
                 Load More Photographs ({filteredItems.length - visibleCount} remaining)
               </button>
@@ -223,21 +218,18 @@ export function FullGalleryClient({
       )}
 
       {/* Floating CTA Banner at Bottom */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-950 via-slate-900 to-amber-950 p-8 sm:p-12 text-white text-center shadow-xl border border-amber-500/20">
-        <div className="relative z-10 max-w-2xl mx-auto space-y-4">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-400/30">
-            ✨ Premium Catering & Event Execution
-          </span>
+      <div className="rounded-xl bg-stone-900 p-8 sm:p-12 text-white">
+        <div className="max-w-2xl space-y-4">
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
             Like What You See? Let’s Plan Your Event
           </h2>
-          <p className="text-slate-300 text-xs sm:text-sm leading-relaxed max-w-xl mx-auto">
+          <p className="text-stone-300 text-xs sm:text-sm leading-relaxed max-w-xl mx-auto">
             From intimate gatherings to royal wedding banquets, our culinary team will customize menus, stalls, and stage decor for your exact celebration.
           </p>
           <div className="pt-3 flex flex-col sm:flex-row items-center justify-center gap-3">
             <Link
               href="/#contact"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-amber-500 px-7 py-3 text-xs font-bold text-white shadow-lg shadow-amber-500/25 transition hover:bg-amber-600 active:scale-95"
+              className="btn-primary"
             >
               Request a Free Quote →
             </Link>
@@ -247,7 +239,7 @@ export function FullGalleryClient({
               )}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 px-6 py-3 text-xs font-semibold text-white transition active:scale-95 shadow-md shadow-emerald-600/20"
+              className="btn-primary"
             >
               <MessageCircle className="w-4 h-4" />
               <span>Chat on WhatsApp</span>
@@ -259,7 +251,7 @@ export function FullGalleryClient({
       {/* Fullscreen Lightbox Modal */}
       {activeItem && lightboxIndex !== null && (
         <div
-          className="fixed inset-0 bg-slate-950/95 backdrop-blur-md z-50 flex items-center justify-center p-4 select-none"
+          className="fixed inset-0 bg-stone-950/95 z-50 flex items-center justify-center p-4 select-none"
           onClick={() => setLightboxIndex(null)}
         >
           {/* Close Button */}
@@ -280,7 +272,7 @@ export function FullGalleryClient({
                 handlePrev();
               }}
               aria-label="Previous photograph"
-              className="absolute left-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-white/10 hover:bg-white/25 text-white transition-all z-50 min-w-[44px] min-h-[44px] flex items-center justify-center backdrop-blur-sm"
+              className="absolute left-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-white/10 hover:bg-white/25 text-white transition-all z-50 min-w-[44px] min-h-[44px] flex items-center justify-center"
               title="Previous (Left Arrow)"
             >
               <ChevronLeft className="w-6 h-6" />
@@ -295,7 +287,7 @@ export function FullGalleryClient({
                 handleNext();
               }}
               aria-label="Next photograph"
-              className="absolute right-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-white/10 hover:bg-white/25 text-white transition-all z-50 min-w-[44px] min-h-[44px] flex items-center justify-center backdrop-blur-sm"
+              className="absolute right-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-white/10 hover:bg-white/25 text-white transition-all z-50 min-w-[44px] min-h-[44px] flex items-center justify-center"
               title="Next (Right Arrow)"
             >
               <ChevronRight className="w-6 h-6" />
@@ -310,18 +302,13 @@ export function FullGalleryClient({
             <img
               src={activeItem.imageUrl}
               alt={activeItem.title}
-              className="max-w-full max-h-[75vh] object-contain rounded-2xl shadow-2xl border border-white/10"
+              className="max-w-full max-h-[75vh] object-contain rounded-xl border border-white/10"
             />
 
             {/* Captions and Actions */}
             <div className="w-full text-center text-white mt-4 space-y-1.5 px-4">
               <div className="flex items-center justify-center gap-2">
-                {activeItem.category && (
-                  <span className="text-[10px] font-bold text-amber-400 uppercase tracking-widest bg-amber-500/20 px-2.5 py-0.5 rounded-full border border-amber-400/30">
-                    {activeItem.category}
-                  </span>
-                )}
-                <span className="text-[11px] text-slate-400">
+                <span className="text-xs text-stone-400">
                   Photo {lightboxIndex + 1} of {filteredItems.length}
                 </span>
               </div>

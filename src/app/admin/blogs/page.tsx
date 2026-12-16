@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { BookOpen, Plus, Trash2, Edit2, Loader2, CheckCircle2, AlertCircle, Upload, Eye, Calendar, User } from "lucide-react";
+import { BookOpen, Plus, Trash2, Edit2, Loader2, CheckCircle2, AlertCircle, Upload, Eye, Calendar, User } from "@/components/icons";
 
 export default function BlogsAdminPage() {
   const [blogs, setBlogs] = useState<any[]>([]);

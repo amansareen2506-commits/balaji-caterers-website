@@ -13,7 +13,7 @@ import {
   Sparkles,
   ArrowRight,
   CheckCircle2,
-} from "lucide-react";
+} from "@/components/icons";
 import { PortfolioData } from "@/types/portfolio";
 import { PortfolioGalleryLightbox } from "./PortfolioGalleryLightbox";
 import { PortfolioCard } from "./PortfolioCard";
@@ -46,93 +46,61 @@ export function PortfolioDetailView({
       });
     } else {
       navigator.clipboard.writeText(window.location.href);
-      alert("✅ Link copied to clipboard!");
+      alert("Link copied to clipboard");
     }
   };
 
   return (
-    <div className="space-y-12">
+    <div className="space-y-8">
       {/* Breadcrumb Navigation */}
-      <nav className="flex items-center gap-2 text-xs font-semibold text-slate-500">
-        <Link href="/" className="hover:text-amber-600">Home</Link>
+      <nav className="flex items-center gap-2 text-xs font-semibold text-stone-500">
+        <Link href="/" className="hover:text-amber-700">Home</Link>
         <span>/</span>
-        <a href="/#portfolio" className="hover:text-amber-600">Portfolio</a>
+        <a href="/#portfolio" className="hover:text-amber-700">Portfolio</a>
         {portfolio.category && (
           <>
             <span>/</span>
-            <span className="text-amber-800 font-bold">{portfolio.category.categoryName}</span>
+            <span className="text-stone-900 font-medium">{portfolio.category.categoryName}</span>
           </>
         )}
       </nav>
 
-      {/* Hero Banner Section */}
-      <section className="relative rounded-3xl overflow-hidden bg-slate-900 text-white min-h-[400px] lg:min-h-[460px] flex items-end p-8 sm:p-12 shadow-2xl">
-        <img
-          src={portfolio.coverImage || "/new-logo.png"}
-          alt={portfolio.altText || portfolio.title}
-          className="absolute inset-0 w-full h-full object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent" />
-
-        <div className="relative z-10 space-y-4 max-w-4xl">
-          <div className="flex flex-wrap items-center gap-3">
-            {portfolio.category && (
-              <span className="px-3.5 py-1.5 rounded-full bg-amber-500 text-white text-xs font-extrabold uppercase tracking-wider shadow-lg">
-                {portfolio.category.icon} {portfolio.category.categoryName}
-              </span>
-            )}
-            {portfolio.featured && (
-              <span className="px-3 py-1.5 rounded-full bg-white/20 backdrop-blur-md text-white text-xs font-semibold flex items-center gap-1">
-                <Sparkles className="w-3.5 h-3.5 text-amber-400" /> Featured Event
-              </span>
-            )}
-          </div>
-
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight">
-            {portfolio.title}
-          </h1>
-
-          <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl">
-            {portfolio.shortDescription}
-          </p>
-
-          {/* Social Share Button */}
-          <div className="pt-2 flex items-center gap-4">
-            <button
-              onClick={handleShare}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 text-white text-xs font-bold transition-all"
-            >
-              <Share2 className="w-4 h-4 text-amber-400" /> Share Project
-            </button>
-          </div>
+      {/* Title + cover */}
+      <section>
+        <div className="max-w-3xl">
+          {portfolio.featured && <p className="text-sm font-medium text-amber-700">Featured event</p>}
+          <h1 className="h1 mt-1">{portfolio.title}</h1>
+          <p className="lead mt-4">{portfolio.shortDescription}</p>
+          <button onClick={handleShare} className="btn-secondary mt-6 h-10">
+            <Share2 className="h-4 w-4" /> Share project
+          </button>
+        </div>
+        <div className="mt-8 aspect-[16/8] overflow-hidden rounded-2xl bg-stone-200 dark:bg-stone-800">
+          <img
+            src={portfolio.coverImage || "/new-logo.png"}
+            alt={portfolio.altText || portfolio.title}
+            className="h-full w-full object-cover"
+          />
         </div>
       </section>
 
       {/* Main Grid Content: Gallery & Description */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left Column: Details & Gallery */}
         <div className="lg:col-span-8 space-y-10">
           {/* Detailed Overview */}
-          <div className="bg-white p-8 rounded-3xl border border-slate-200/80 shadow-sm space-y-4">
-            <h2 className="text-2xl font-bold text-slate-900">
-              Project Overview & Highlights
+          <div className="space-y-4">
+            <h2 className="h2">
+              Project overview
             </h2>
-            <div className="prose prose-slate max-w-none text-slate-600 text-sm leading-relaxed whitespace-pre-line">
+            <div className="max-w-none text-stone-600 leading-relaxed whitespace-pre-line">
               {portfolio.longDescription}
             </div>
 
             {/* Tags Badges */}
             {portfolio.tags && portfolio.tags.length > 0 && (
-              <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center gap-2">
-                <span className="text-xs font-bold text-slate-400 uppercase mr-1">Tags:</span>
-                {portfolio.tags.map((tag, idx) => (
-                  <span
-                    key={idx}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-200 px-3 py-1 rounded-full"
-                  >
-                    <Tag className="w-3 h-3 text-amber-600" /> {tag}
-                  </span>
-                ))}
+              <div className="pt-4 border-t border-stone-100 flex flex-wrap items-center gap-2">
+                <p className="text-sm text-stone-500">{portfolio.tags.join(" · ")}</p>
               </div>
             )}
           </div>
@@ -141,10 +109,10 @@ export function PortfolioDetailView({
           {portfolio.galleryImages && portfolio.galleryImages.length > 0 && (
             <div className="space-y-4">
               <div className="flex items-center justify-between">
-                <h3 className="text-2xl font-bold text-slate-900">
-                  Event Photo Gallery
+                <h3 className="text-2xl font-semibold tracking-tight text-stone-900">
+                  Photo gallery
                 </h3>
-                <span className="text-xs font-semibold text-slate-500">
+                <span className="text-xs font-semibold text-stone-500">
                   {portfolio.galleryImages.length} Photos available
                 </span>
               </div>
@@ -156,15 +124,12 @@ export function PortfolioDetailView({
           )}
 
           {/* Priority 3: Case Study Conversion Block */}
-          <div className="bg-[#FCFBF7] dark:bg-slate-900/80 rounded-3xl p-6 sm:p-10 border border-stone-200/80 dark:border-slate-800 shadow-xs space-y-6 mt-8">
+          <div className="border-t border-stone-200 dark:border-stone-800 pt-8 space-y-6 mt-8">
             <div className="max-w-2xl">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-800 dark:text-amber-400 text-xs font-bold uppercase tracking-wider">
-                <Sparkles className="w-3.5 h-3.5" /> Bespoke Event Planning
-              </span>
-              <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-2">
+              <h3 className="text-2xl sm:text-3xl font-semibold text-stone-900 dark:text-white mt-2">
                 Love this setup? Let&apos;s create something similar for your event.
               </h3>
-              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+              <p className="text-xs sm:text-sm text-stone-600 dark:text-stone-400 mt-2 leading-relaxed">
                 Connect directly with our culinary masters and event designers to customize this exact catering menu, floral décor, and theme for your celebration in Delhi NCR.
               </p>
             </div>
@@ -182,15 +147,15 @@ export function PortfolioDetailView({
 
         {/* Right Sidebar: Booking CTA Card */}
         <div className="lg:col-span-4 sticky top-28 space-y-6">
-          <div className="bg-gradient-to-br from-slate-900 via-slate-900 to-amber-950 text-white p-8 rounded-3xl shadow-xl space-y-6 border border-slate-800">
+          <div className="rounded-xl border border-stone-200 bg-white p-6 space-y-5 dark:border-stone-800 dark:bg-stone-900">
             <div>
-              <span className="text-[10px] font-extrabold uppercase tracking-widest text-amber-400">
+              <span className="text-xs font-semibold text-amber-400">
                 Planning a Similar Event?
               </span>
               <h3 className="font-bold text-2xl text-white mt-1">
                 Book Verma Caterers
               </h3>
-              <p className="text-slate-300 text-xs mt-2 leading-relaxed">
+              <p className="text-stone-300 text-xs mt-2 leading-relaxed">
                 Get a customized quote for catering, floral decor, sound & full event management tailored to your budget.
               </p>
             </div>
@@ -202,26 +167,26 @@ export function PortfolioDetailView({
                 )}"%20and%20want%20a%20quote.`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-3.5 px-6 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2 transition-all"
+                className="btn-primary w-full"
               >
                 <MessageSquare className="w-5 h-5" /> Chat on WhatsApp
               </a>
 
               <a
                 href={`tel:${phone.replace(/[^0-9+]/g, "")}`}
-                className="w-full py-3.5 px-6 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm shadow-lg shadow-amber-500/20 flex items-center justify-center gap-2 transition-all"
+                className="btn-secondary w-full"
               >
                 <Phone className="w-5 h-5" /> Call {phone}
               </a>
             </div>
 
-            <div className="pt-4 border-t border-slate-800 space-y-2 text-xs text-slate-400">
+            <div className="pt-4 border-t border-stone-800 space-y-2 text-xs text-stone-400">
               <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" />
+                <CheckCircle2 className="w-4 h-4 text-amber-700 flex-shrink-0" />
                 <span>15+ Years Trust in Delhi NCR</span>
               </div>
               <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" />
+                <CheckCircle2 className="w-4 h-4 text-amber-700 flex-shrink-0" />
                 <span>100% Customized Menus & Themes</span>
               </div>
             </div>
@@ -231,16 +196,16 @@ export function PortfolioDetailView({
 
       {/* Prev & Next Project Navigation */}
       {navigation && (navigation.prev || navigation.next) && (
-        <div className="pt-8 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="pt-8 border-t border-stone-200 grid grid-cols-1 sm:grid-cols-2 gap-4">
           {navigation.prev ? (
             <Link
               href={`/portfolio/${navigation.prev.slug}`}
-              className="p-5 rounded-2xl bg-white border border-slate-200 hover:border-amber-500/50 shadow-sm flex items-center gap-4 transition-all group"
+              className="py-4 border-t border-stone-200 hover:text-amber-700 flex items-center gap-4 transition-colors group"
             >
-              <ChevronLeft className="w-6 h-6 text-slate-400 group-hover:text-amber-600 group-hover:-translate-x-1 transition-transform" />
+              <ChevronLeft className="w-6 h-6 text-stone-400 group-hover:text-amber-700 group-hover:-translate-x-1 transition-transform" />
               <div>
-                <span className="text-[10px] font-bold text-slate-400 uppercase">Previous Project</span>
-                <p className="font-bold text-slate-900 text-sm group-hover:text-amber-600 line-clamp-1">
+                <span className="text-xs font-bold text-stone-400 uppercase">Previous Project</span>
+                <p className="font-bold text-stone-900 text-sm group-hover:text-amber-700 line-clamp-1">
                   {navigation.prev.title}
                 </p>
               </div>
@@ -250,15 +215,15 @@ export function PortfolioDetailView({
           {navigation.next ? (
             <Link
               href={`/portfolio/${navigation.next.slug}`}
-              className="p-5 rounded-2xl bg-white border border-slate-200 hover:border-amber-500/50 shadow-sm flex items-center justify-between text-right transition-all group"
+              className="py-4 border-t border-stone-200 hover:text-amber-700 flex items-center justify-between text-right transition-colors group"
             >
               <div>
-                <span className="text-[10px] font-bold text-slate-400 uppercase">Next Project</span>
-                <p className="font-bold text-slate-900 text-sm group-hover:text-amber-600 line-clamp-1">
+                <span className="text-xs font-bold text-stone-400 uppercase">Next Project</span>
+                <p className="font-bold text-stone-900 text-sm group-hover:text-amber-700 line-clamp-1">
                   {navigation.next.title}
                 </p>
               </div>
-              <ChevronRight className="w-6 h-6 text-slate-400 group-hover:text-amber-600 group-hover:translate-x-1 transition-transform" />
+              <ChevronRight className="w-6 h-6 text-stone-400 group-hover:text-amber-700 group-hover:translate-x-1 transition-transform" />
             </Link>
           ) : <div />}
         </div>
@@ -268,7 +233,7 @@ export function PortfolioDetailView({
       {relatedPortfolios.length > 0 && (
         <section className="space-y-6 pt-6">
           <div className="flex items-center justify-between">
-            <h3 className="text-2xl font-bold text-slate-900">
+            <h3 className="text-2xl font-bold text-stone-900">
               Related Projects You May Like
             </h3>
           </div>

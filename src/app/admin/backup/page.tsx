@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Database, Download, Plus, Loader2, CheckCircle2, AlertCircle, RefreshCw } from "lucide-react";
+import { Database, Download, Plus, Loader2, CheckCircle2, AlertCircle, RefreshCw } from "@/components/icons";
 
 export default function BackupPage() {
   const [backups, setBackups] = useState<any[]>([]);

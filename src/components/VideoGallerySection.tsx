@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Play, X, Sparkles } from "lucide-react";
+import { Play, X, Sparkles } from "@/components/icons";
 
 interface VideoItem {
   id: string;
@@ -49,49 +49,41 @@ export function VideoGallerySection({ videos }: VideoGallerySectionProps) {
   if (!videos || videos.length === 0) return null;
 
   return (
-    <section id="videos" className="py-20 lg:py-24 px-5 sm:px-8 max-w-7xl mx-auto space-y-12 transition-colors">
-      <div className="text-center max-w-2xl mx-auto space-y-2">
-        <span className="text-xs font-bold uppercase tracking-widest text-amber-700 dark:text-amber-400 inline-flex items-center gap-1.5">
-          <Sparkles className="w-3.5 h-3.5 fill-amber-500" /> Event Highlights
-        </span>
-        <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
-          Catering & Décor in Motion
-        </h2>
-        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed font-normal">
-          Experience our live food stations, grand mandaps, and high-energy event productions.
-        </p>
+    <section id="videos" className="section border-t border-stone-200 dark:border-stone-800">
+      <div className="wrap">
+      <div className="max-w-2xl">
+        <h2 className="h2">Catering and décor in motion</h2>
+        <p className="lead mt-4">Live food stations, grand mandaps and event productions.</p>
       </div>
 
       {/* Horizontal Scrollable Slider */}
-      <div className="relative">
-        <div className="flex gap-6 overflow-x-auto pb-6 scrollbar-hide snap-x scroll-smooth -mx-4 px-4 sm:mx-0 sm:px-0">
+      <div className="mt-8">
+        <div className="grid gap-x-8 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
           {videos.map((vid) => (
             <div
               key={vid.id}
               onClick={() => setActiveVideo(vid)}
-              className="flex-shrink-0 w-[280px] sm:w-[360px] bg-white dark:bg-slate-900 rounded-2xl sm:rounded-3xl overflow-hidden border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-amber-400/60 dark:hover:border-amber-500/40 transition-all hover:-translate-y-0.5 snap-start cursor-pointer group"
+              className="group block text-left"
             >
               {/* Cover image with play button overlay */}
-              <div className="relative aspect-video bg-slate-100 dark:bg-slate-800 overflow-hidden">
+              <div className="relative aspect-video bg-stone-100 dark:bg-stone-800 overflow-hidden">
                 <img
                   src={vid.thumbnailUrl}
                   alt={vid.title}
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   loading="lazy"
                 />
-                <div className="absolute inset-0 bg-slate-950/25 group-hover:bg-slate-950/35 transition-colors flex items-center justify-center">
-                  <div className="w-12 h-12 rounded-full bg-white/95 dark:bg-slate-900/90 text-amber-600 dark:text-amber-400 flex items-center justify-center shadow-md transition-all duration-300 group-hover:scale-110">
-                    <Play className="w-5 h-5 fill-current ml-0.5" />
-                  </div>
+                <div className="absolute inset-0 bg-stone-950/25 group-hover:bg-stone-950/35 transition-colors flex items-center justify-center">
+                  <Play className="h-6 w-6 text-amber-700" />
                 </div>
               </div>
 
-              <div className="p-5 space-y-1.5">
-                <div className="font-bold text-slate-900 dark:text-white text-sm sm:text-base group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors line-clamp-1">
+              <div className="mt-4 space-y-1.5">
+                <div className="font-bold text-stone-900 dark:text-white text-sm sm:text-base group-hover:text-amber-700 dark:group-hover:text-amber-400 transition-colors line-clamp-1">
                   {vid.title}
                 </div>
                 {vid.description && (
-                  <p className="text-slate-500 dark:text-slate-400 text-xs line-clamp-2 leading-relaxed">
+                  <p className="text-stone-500 dark:text-stone-400 text-xs line-clamp-2 leading-relaxed">
                     {vid.description}
                   </p>
                 )}
@@ -106,9 +98,9 @@ export function VideoGallerySection({ videos }: VideoGallerySectionProps) {
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 bg-slate-950/85 backdrop-blur-md z-50 flex items-center justify-center p-4"
+          className="fixed inset-0 bg-stone-950/85 z-50 flex items-center justify-center p-4"
         >
-          <div className="relative bg-black rounded-2xl sm:rounded-3xl w-full max-w-4xl overflow-hidden shadow-2xl border border-white/10 aspect-video flex flex-col justify-center">
+          <div className="relative bg-black rounded-xl w-full max-w-4xl overflow-hidden border border-white/10 aspect-video flex flex-col justify-center">
             {/* Close Button */}
             <button
               onClick={() => setActiveVideo(null)}
@@ -141,6 +133,7 @@ export function VideoGallerySection({ videos }: VideoGallerySectionProps) {
           </div>
         </div>
       )}
+      </div>
     </section>
   );
 }

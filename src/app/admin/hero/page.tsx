@@ -15,7 +15,7 @@ import {
   BarChart2,
   Layers,
   Smile,
-} from "lucide-react";
+} from "@/components/icons";
 import { HeroSectionData } from "@/types/hero";
 import { MediaLibraryModal } from "@/components/admin/MediaLibraryModal";
 

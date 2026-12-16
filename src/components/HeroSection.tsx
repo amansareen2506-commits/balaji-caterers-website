@@ -3,8 +3,8 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
-import { ChevronLeft, ChevronRight, Sparkles, Utensils, Award, ShieldCheck } from "lucide-react";
+import { ArrowRight } from "@/components/icons";
+import { stripEmoji } from "@/lib/text";
 import { HeroSectionData } from "@/types/hero";
 
 interface HeroSectionProps {
@@ -42,16 +42,6 @@ export function HeroSection({
   const primaryBtnLink = hero?.primaryBtnLink || "#contact";
   const secondaryBtnText = hero?.secondaryBtnText || "Explore Menus";
   const secondaryBtnLink = hero?.secondaryBtnLink || "/packages";
-
-  // Service highlights
-  const serviceHighlights =
-    hero?.floatingCards && hero.floatingCards.length >= 3
-      ? hero.floatingCards.filter((c) => c.isEnabled).slice(0, 3)
-      : [
-          { title: "Veg & Non-Veg Gourmet", description: "Bespoke menus & live stations" },
-          { title: "Royal Event Decor", description: "Mandap & ambient styling" },
-          { title: "Flawless Execution", description: "White-glove service staff" },
-        ];
 
   // Statistics counters (strictly 3 stats: Events, Experience, Families - no 100% stat)
   const statistics =
@@ -106,158 +96,58 @@ export function HeroSection({
 
   if (!isEnabled) return null;
 
+  const slide = slides[currentSlide];
+
   return (
-    <section className="relative overflow-hidden bg-[#F8F7F3] text-slate-900 dark:bg-slate-950 dark:text-white transition-colors">
-      {/* Background Soft Ambient Light */}
-      <div className="absolute top-0 right-1/4 w-[600px] h-[600px] bg-amber-500/5 rounded-full blur-3xl pointer-events-none" />
+    <section className="bg-[#FBFAF7] text-stone-900 dark:bg-stone-950 dark:text-white">
+      <div className="mx-auto w-full max-w-7xl px-6 pt-10 pb-10 sm:pt-16 sm:pb-14">
+        <div className="mx-auto max-w-3xl text-center">
+          <h1 className="rise text-4xl font-semibold leading-[1.06] tracking-tight text-balance sm:text-6xl">
+            {stripEmoji(headlinePart1)}
+            {headlinePart2 && <span className="block text-stone-400 dark:text-stone-500">{stripEmoji(headlinePart2)}</span>}
+          </h1>
 
-      <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16 lg:py-20 relative z-10">
-        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
-          
-          {/* Left Column: Minimal Premium Restaurant Typography & CTAs (7 cols) */}
-          <div className="lg:col-span-6 space-y-6">
-            {badgeShow && (
-              <span className="inline-flex items-center gap-2 rounded-full border border-amber-600/30 bg-amber-500/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-amber-800 dark:text-amber-400">
-                <Sparkles className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
-                {badgeText}
-              </span>
-            )}
+          <p className="rise mx-auto mt-5 max-w-xl text-lg leading-relaxed text-stone-600 dark:text-stone-300" style={{ animationDelay: "0.12s" }}>
+            {stripEmoji(subheading)}
+          </p>
 
-            <h1 className="text-4xl font-extrabold leading-[1.12] tracking-tight sm:text-5xl lg:text-[54px] text-slate-900 dark:text-white">
-              {headlinePart1}{" "}
-              {headlinePart2 && (
-                <span className="block text-transparent bg-clip-text bg-gradient-to-r from-amber-600 to-amber-700 dark:from-amber-400 dark:to-orange-400">
-                  {headlinePart2}
-                </span>
-              )}
-            </h1>
-
-            <p className="max-w-xl text-base leading-relaxed text-slate-600 dark:text-slate-300 sm:text-lg font-normal">
-              {subheading}
-            </p>
-
-            <div className="flex flex-col gap-3 sm:flex-row pt-2">
-              <Link
-                href={primaryBtnLink}
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-amber-600 px-7 py-3.5 font-semibold text-white transition hover:bg-amber-700 active:scale-95 shadow-sm hover:shadow"
-              >
-                {primaryBtnText} <span aria-hidden="true">→</span>
-              </Link>
-              <Link
-                href={secondaryBtnLink}
-                className="inline-flex min-h-12 items-center justify-center rounded-full border border-stone-300 bg-white/80 backdrop-blur-sm px-7 py-3.5 font-semibold text-slate-800 transition hover:border-amber-600 hover:text-amber-700 dark:border-slate-700 dark:bg-slate-900 dark:text-white active:scale-95"
-              >
-                {secondaryBtnText}
-              </Link>
-            </div>
-
-            {/* Service Highlights */}
-            <div className="grid grid-cols-3 gap-4 border-t border-stone-200/80 pt-6 dark:border-slate-800">
-              {serviceHighlights.map((hl, idx) => (
-                <div key={idx} className="space-y-1">
-                  <p className="font-semibold text-slate-900 dark:text-slate-100 text-xs sm:text-sm">
-                    {hl.title}
-                  </p>
-                  <p className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 leading-normal">
-                    {hl.description}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Right Column: High-Resolution Event Showcase Slider (6 cols) */}
-          <div className="lg:col-span-6 relative">
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl border border-stone-200/80 bg-slate-100 dark:border-slate-800 dark:bg-slate-900 shadow-md">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={currentSlide}
-                  initial={{ opacity: 0, scale: 1.02 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.5 }}
-                  className="relative w-full h-full"
-                >
-                  <Image
-                    src={slides[currentSlide]?.imageUrl || "/grand_wedding_decor/3dce2ebd-b344-485c-80e0-88cad120d299.webp"}
-                    alt={slides[currentSlide]?.altText || "Verma Caterers authentic event"}
-                    fill
-                    priority
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 640px"
-                    className="object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent pointer-events-none" />
-
-                  {slides[currentSlide]?.caption && (
-                    <div className="absolute bottom-4 left-4 right-4 rounded-xl bg-slate-900/75 p-3 text-xs font-medium text-white backdrop-blur-sm sm:text-sm">
-                      {slides[currentSlide].caption}
-                    </div>
-                  )}
-                </motion.div>
-              </AnimatePresence>
-
-              {/* Slider Controls */}
-              {slides.length > 1 && (
-                <>
-                  <button
-                    onClick={() => setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length)}
-                    aria-label="Previous slide"
-                    className="absolute left-3 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full bg-slate-950/50 text-white backdrop-blur-sm transition hover:bg-slate-950/80 cursor-pointer z-10"
-                  >
-                    <ChevronLeft className="h-5 w-5" />
-                  </button>
-
-                  <button
-                    onClick={() => setCurrentSlide((prev) => (prev + 1) % slides.length)}
-                    aria-label="Next slide"
-                    className="absolute right-3 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full bg-slate-950/50 text-white backdrop-blur-sm transition hover:bg-slate-950/80 cursor-pointer z-10"
-                  >
-                    <ChevronRight className="h-5 w-5" />
-                  </button>
-
-                  {/* Pagination Dots */}
-                  <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 z-10 p-1">
-                    {slides.map((_, idx) => (
-                      <button
-                        key={idx}
-                        onClick={() => setCurrentSlide(idx)}
-                        aria-label={`Go to slide ${idx + 1}`}
-                        className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                          idx === currentSlide
-                            ? "w-5 bg-amber-400"
-                            : "w-1.5 bg-white/70 hover:bg-white"
-                        }`}
-                      />
-                    ))}
-                  </div>
-                </>
-              )}
-            </div>
+          <div className="rise mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row" style={{ animationDelay: "0.24s" }}>
+            <Link href={primaryBtnLink} className="btn-primary h-12 px-6 text-base">
+              {stripEmoji(primaryBtnText)} <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link href={secondaryBtnLink} className="btn-ghost h-12 text-base">
+              {stripEmoji(secondaryBtnText)}
+            </Link>
           </div>
         </div>
 
-        {/* Minimalist Trust Statistics Strip */}
-        {statistics.length > 0 && (
-          <div
-            className={`mt-12 sm:mt-16 grid gap-4 rounded-3xl border border-stone-200/80 bg-white/80 backdrop-blur-sm p-6 sm:p-7 shadow-xs dark:border-slate-800 dark:bg-slate-900 transition-colors ${
-              statistics.length === 3
-                ? "grid-cols-1 sm:grid-cols-3"
-                : statistics.length === 2
-                  ? "grid-cols-1 sm:grid-cols-2"
-                  : "grid-cols-2 md:grid-cols-4"
-            }`}
-          >
-            {statistics.map((stat, sIdx) => (
-              <div key={stat.id || sIdx} className="text-center p-2 sm:p-3">
-                <div className="text-2xl sm:text-3xl font-extrabold tracking-tight text-amber-600 dark:text-amber-500">
-                  {stat.number}
-                </div>
-                <p className="mt-1 text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-400">
-                  {stat.title}
-                </p>
-              </div>
+        <div className="reveal mt-12">
+          <div className="relative aspect-[16/8] w-full overflow-hidden rounded-3xl bg-stone-200 dark:bg-stone-800">
+            {slides.map((s, i) => (
+              <Image
+                key={s.id || i}
+                src={s.imageUrl}
+                alt={s.altText || "Verma Caterers event"}
+                fill
+                priority={i === 0}
+                sizes="(max-width: 1280px) 100vw, 1216px"
+                className={`object-cover transition-opacity duration-700 ${i === currentSlide ? "opacity-100" : "opacity-0"}`}
+                aria-hidden={i !== currentSlide}
+              />
             ))}
           </div>
+          {slide?.caption && <p className="mt-3 text-center text-sm text-stone-500 dark:text-stone-400">{stripEmoji(slide.caption)}</p>}
+        </div>
+
+        {statistics.length > 0 && (
+          <dl className="rise mx-auto mt-10 grid max-w-3xl grid-cols-3 border-t border-stone-200 pt-8 text-center dark:border-stone-800" style={{ animationDelay: "0.6s" }}>
+            {statistics.slice(0, 3).map((stat, sIdx) => (
+              <div key={stat.id || sIdx} className="px-2">
+                <dd className="text-3xl font-semibold tracking-tight sm:text-4xl">{stat.number}</dd>
+                <dt className="mt-1 text-sm text-stone-500 dark:text-stone-400">{stripEmoji(stat.title)}</dt>
+              </div>
+            ))}
+          </dl>
         )}
       </div>
     </section>

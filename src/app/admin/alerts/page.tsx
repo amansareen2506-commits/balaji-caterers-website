@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Megaphone, Plus, Trash2, Edit2, Loader2, CheckCircle2, AlertCircle, Eye, EyeOff } from "lucide-react";
+import { Megaphone, Plus, Trash2, Edit2, Loader2, CheckCircle2, AlertCircle, Eye, EyeOff } from "@/components/icons";
 
 export default function AlertsAdminPage() {
   const [alerts, setAlerts] = useState<any[]>([]);

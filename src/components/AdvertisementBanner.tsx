@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { ExternalLink, ChevronLeft, ChevronRight } from "lucide-react";
+import { ExternalLink, ChevronLeft, ChevronRight } from "@/components/icons";
 
 interface Ad {
   id: string;
@@ -40,12 +40,12 @@ export function AdvertisementBanner({ ads }: { ads: Ad[] }) {
 
   return (
     <div
-      className="relative max-w-7xl mx-auto rounded-3xl overflow-hidden shadow-xl my-12 group"
+      className="relative max-w-7xl mx-auto rounded-xl overflow-hidden my-12 group"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
       {/* "Advertisement" label */}
-      <span className="absolute top-3 left-3 z-20 bg-black/50 backdrop-blur-sm text-white text-[9px] font-bold uppercase tracking-[0.2em] px-3 py-1 rounded-full">
+      <span className="absolute top-3 left-3 z-20 text-white/80 text-xs [text-shadow:0_1px_3px_rgb(0_0_0/0.7)]">
         Advertisement
       </span>
 
@@ -71,12 +71,7 @@ export function AdvertisementBanner({ ads }: { ads: Ad[] }) {
         {/* Content overlay */}
         <div className="absolute bottom-0 left-0 right-0 z-20 p-6 sm:p-8 md:p-10">
           <div className="max-w-2xl space-y-3">
-            {ad.brandName && (
-              <span className="inline-block text-[10px] font-bold uppercase tracking-[0.15em] text-amber-400 bg-amber-400/10 backdrop-blur-sm px-3 py-1 rounded-full border border-amber-400/20">
-                {ad.brandName}
-              </span>
-            )}
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white leading-tight drop-shadow-lg">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white leading-tight drop-">
               {ad.title}
             </h2>
             {ad.description && (
@@ -89,7 +84,7 @@ export function AdvertisementBanner({ ads }: { ads: Ad[] }) {
                 href={ad.redirectUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-white text-slate-900 font-bold px-6 py-3 rounded-2xl shadow-lg transition-transform hover:scale-[1.03] active:scale-95 text-xs uppercase tracking-wider mt-2"
+                className="inline-flex items-center gap-2 bg-white text-stone-900 font-bold px-6 py-3 rounded-xl transition-transform hover:scale-[1.03] active:scale-95 text-xs mt-2"
               >
                 {ad.ctaText || "Learn More"}
                 <ExternalLink className="w-3.5 h-3.5" />
@@ -104,14 +99,14 @@ export function AdvertisementBanner({ ads }: { ads: Ad[] }) {
         <>
           <button
             onClick={prev}
-            className="absolute left-3 top-1/2 -translate-y-1/2 z-20 min-w-[44px] min-h-[44px] bg-black/40 backdrop-blur-sm hover:bg-black/60 text-white rounded-full transition-all flex items-center justify-center opacity-0 group-hover:opacity-100"
+            className="absolute left-3 top-1/2 -translate-y-1/2 z-20 min-w-[44px] min-h-[44px] bg-black/40 hover:bg-black/60 text-white rounded-full transition-all flex items-center justify-center opacity-0 group-hover:opacity-100"
             aria-label="Previous advertisement"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
           <button
             onClick={next}
-            className="absolute right-3 top-1/2 -translate-y-1/2 z-20 min-w-[44px] min-h-[44px] bg-black/40 backdrop-blur-sm hover:bg-black/60 text-white rounded-full transition-all flex items-center justify-center opacity-0 group-hover:opacity-100"
+            className="absolute right-3 top-1/2 -translate-y-1/2 z-20 min-w-[44px] min-h-[44px] bg-black/40 hover:bg-black/60 text-white rounded-full transition-all flex items-center justify-center opacity-0 group-hover:opacity-100"
             aria-label="Next advertisement"
           >
             <ChevronRight className="w-5 h-5" />

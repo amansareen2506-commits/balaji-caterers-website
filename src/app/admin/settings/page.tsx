@@ -17,7 +17,7 @@ import {
   Share2,
   BarChart,
   Calendar,
-} from "lucide-react";
+} from "@/components/icons";
 import { MediaLibraryModal } from "@/components/admin/MediaLibraryModal";
 
 export default function SiteSettingsAdminPage() {

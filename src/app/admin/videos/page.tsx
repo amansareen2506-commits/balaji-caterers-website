@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Video, Plus, Trash2, Edit2, Loader2, CheckCircle2, AlertCircle, Eye, EyeOff, Film } from "lucide-react";
+import { Video, Plus, Trash2, Edit2, Loader2, CheckCircle2, AlertCircle, Eye, EyeOff, Film } from "@/components/icons";
 
 export default function VideosAdminPage() {
   const [videos, setVideos] = useState<any[]>([]);

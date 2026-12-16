@@ -5,7 +5,7 @@ import {
   Megaphone, Plus, Trash2, Edit2, Loader2, Eye, EyeOff,
   ExternalLink, Upload, Calendar, ArrowUpDown, Image as ImageIcon,
   Search, Copy,
-} from "lucide-react";
+} from "@/components/icons";
 
 export default function AdvertisementsAdminPage() {
   const [ads, setAds] = useState<any[]>([]);

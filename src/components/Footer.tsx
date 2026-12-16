@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import {
   Facebook,
   Instagram,
@@ -15,13 +14,7 @@ import {
   Phone,
   Mail,
   X,
-  FileText,
-  ShieldCheck,
-  Scale,
-  DollarSign,
-  HelpCircle,
-  Info,
-} from "lucide-react";
+} from "@/components/icons";
 
 const DEFAULT_FOOTER = {
   aboutText:
@@ -71,17 +64,6 @@ export function Footer() {
     }
   };
 
-  const getPolicyIcon = (type: string) => {
-    switch (type) {
-      case "Privacy Policy": return <ShieldCheck className="w-5 h-5 text-amber-500" />;
-      case "Terms & Conditions": return <Scale className="w-5 h-5 text-amber-500" />;
-      case "Refund Policy": return <DollarSign className="w-5 h-5 text-amber-500" />;
-      case "Cancellation Policy": return <X className="w-5 h-5 text-amber-500" />;
-      case "Cookie Policy": return <Info className="w-5 h-5 text-amber-500" />;
-      default: return <FileText className="w-5 h-5 text-amber-500" />;
-    }
-  };
-
   const legalPolicies = [
     { name: "Privacy Policy", content: footer.privacyPolicy },
     { name: "Terms & Conditions", content: footer.termsOfService },
@@ -102,253 +84,139 @@ export function Footer() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [activePolicy]);
 
+  const quickLinks = [
+    { label: "Home", href: "/" },
+    { label: "Packages", href: "/packages" },
+    { label: "Gallery", href: "/gallery" },
+    { label: "Portfolio", href: "/#portfolio" },
+    { label: "Blog", href: "/blogs" },
+    { label: "About", href: "/#about" },
+    { label: "Contact", href: "/#contact" },
+  ];
+  const locationLinks = [
+    { label: "Wedding catering, Dwarka", href: "/wedding-catering-dwarka" },
+    { label: "Wedding catering, Gurugram", href: "/wedding-catering-gurugram" },
+    { label: "Wedding catering, Noida", href: "/wedding-catering-noida" },
+    { label: "Wedding catering, South Delhi", href: "/wedding-catering-south-delhi" },
+    { label: "Wedding catering, West Delhi", href: "/wedding-catering-west-delhi" },
+    { label: "Corporate catering, Noida", href: "/corporate-catering-noida" },
+    { label: "Corporate catering, Gurugram", href: "/corporate-catering-gurugram" },
+    { label: "Delhi NCR catering", href: "/catering-services-delhi-ncr" },
+    { label: "Birthday catering, Dwarka", href: "/birthday-catering-dwarka" },
+    { label: "Satvik and puja catering", href: "/puja-kirtan-catering-delhi-ncr" },
+    { label: "Small gatherings", href: "/small-gathering-catering-dwarka" },
+  ];
+  const linkCls = "text-stone-400 hover:text-white transition-colors";
+  const headCls = "text-sm font-medium text-white mb-4";
+
   return (
-    <footer className="bg-slate-950 text-slate-400 py-16 px-6 border-t border-white/5 text-xs">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-8 pb-12 border-b border-white/5">
-        
-        {/* Brand & Socials Column */}
-        <div className="md:col-span-4 space-y-5">
-          <div className="flex items-center">
-            <div className="relative w-[210px] h-16 flex items-center justify-start">
-              <img
-                src={logoUrl || "/verma-logo-dark.webp"}
-                alt="Verma Caterers Logo"
-                className="w-full h-full object-contain"
-              />
-            </div>
+    <footer className="bg-stone-900 text-stone-400 text-sm">
+      <div className="wrap py-16">
+        <div className="grid gap-12 md:grid-cols-12">
+          <div className="md:col-span-4">
+            <img src={logoUrl || "/verma-logo-dark.webp"} alt="Verma Caterers logo" className="h-14 w-auto max-w-[220px] object-contain object-left" />
+            <p className="mt-5 max-w-sm leading-relaxed">{footer.aboutText}</p>
+            {socials.length > 0 && (
+              <div className="mt-6 flex flex-wrap gap-5">
+                {socials.map((link) => (
+                  <a
+                    key={link.id}
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Visit our ${link.platform} page`}
+                    className={linkCls}
+                  >
+                    {getPlatformIcon(link.platform)}
+                  </a>
+                ))}
+              </div>
+            )}
           </div>
 
-          <p className="text-slate-300 leading-relaxed max-w-sm text-[11px]">
-            {footer.aboutText}
-          </p>
-
-          {/* Social Icons Loop */}
-          {socials.length > 0 && (
-            <div className="flex flex-wrap gap-2.5 pt-2">
-              {socials.map((link) => (
-                <a
-                  key={link.id}
-                  href={link.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Visit our ${link.platform} page`}
-                  className="p-3 bg-white/5 hover:bg-amber-500 hover:text-white rounded-xl text-slate-300 transition-all shadow-md active:scale-95 min-w-[44px] min-h-[44px] flex items-center justify-center"
-                  title={link.platform}
-                >
-                  {getPlatformIcon(link.platform)}
-                </a>
+          <nav aria-label="Footer" className="md:col-span-2">
+            <h2 className={headCls}>Explore</h2>
+            <ul className="space-y-3">
+              {quickLinks.map((l) => (
+                <li key={l.label}>
+                  <Link href={l.href} className={linkCls}>{l.label}</Link>
+                </li>
               ))}
-            </div>
-          )}
-        </div>
+            </ul>
+          </nav>
 
-        {/* Navigation Quick Links Column */}
-        <div className="md:col-span-2 space-y-4">
-          <div className="text-white font-bold text-[10px] uppercase tracking-wider">Quick Navigation</div>
-          <ul className="space-y-2.5 font-semibold text-slate-400 text-[11px]">
-            <li>
-              <Link href="/" className="hover:text-white transition-colors">
-                Home Page
-              </Link>
-            </li>
-            <li>
-              <Link href="/packages" className="hover:text-white transition-colors">
-                Catering Packages
-              </Link>
-            </li>
-            <li>
-              <Link href="/gallery" className="hover:text-white transition-colors">
-                Photo Gallery
-              </Link>
-            </li>
-            <li>
-              <a href="/#portfolio" className="hover:text-white transition-colors">
-                Event Portfolio
-              </a>
-            </li>
-            <li>
-              <Link href="/blogs" className="hover:text-white transition-colors">
-                Catering Guides & Blog
-              </Link>
-            </li>
-            <li>
-              <a href="/#about" className="hover:text-white transition-colors">
-                About & Why Us
-              </a>
-            </li>
-            <li>
-              <a href="/#contact" className="hover:text-white transition-colors">
-                Get In Touch
-              </a>
-            </li>
-          </ul>
-        </div>
+          <nav aria-label="Catering by location" className="md:col-span-3">
+            <h2 className={headCls}>Catering by location</h2>
+            <ul className="space-y-3">
+              {locationLinks.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className={linkCls}>{l.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
-        {/* Catering Locations Column */}
-        <div className="md:col-span-3 space-y-4">
-          <div className="text-white font-bold text-[10px] uppercase tracking-wider">Catering by Location</div>
-          <ul className="space-y-2 font-medium text-slate-400 text-[11px]">
-            <li>
-              <Link href="/wedding-catering-dwarka" className="hover:text-amber-400 transition-colors">
-                Wedding Catering Dwarka
-              </Link>
-            </li>
-            <li>
-              <Link href="/wedding-catering-gurugram" className="hover:text-amber-400 transition-colors">
-                Wedding Catering Gurugram
-              </Link>
-            </li>
-            <li>
-              <Link href="/wedding-catering-noida" className="hover:text-amber-400 transition-colors">
-                Wedding Catering Noida
-              </Link>
-            </li>
-            <li>
-              <Link href="/wedding-catering-south-delhi" className="hover:text-amber-400 transition-colors">
-                Wedding Catering South Delhi
-              </Link>
-            </li>
-            <li>
-              <Link href="/wedding-catering-west-delhi" className="hover:text-amber-400 transition-colors">
-                Wedding Catering West Delhi
-              </Link>
-            </li>
-            <li>
-              <Link href="/corporate-catering-noida" className="hover:text-amber-400 transition-colors">
-                Corporate Catering Noida
-              </Link>
-            </li>
-            <li>
-              <Link href="/corporate-catering-gurugram" className="hover:text-amber-400 transition-colors">
-                Corporate Catering Gurugram
-              </Link>
-            </li>
-            <li>
-              <Link href="/catering-services-delhi-ncr" className="hover:text-amber-400 transition-colors">
-                Delhi NCR & Noida Catering
-              </Link>
-            </li>
-            <li>
-              <Link href="/birthday-catering-dwarka" className="hover:text-amber-400 transition-colors">
-                Birthday Catering Dwarka
-              </Link>
-            </li>
-            <li>
-              <Link href="/puja-kirtan-catering-delhi-ncr" className="hover:text-amber-400 transition-colors">
-                Satvik & Puja Catering
-              </Link>
-            </li>
-            <li>
-              <Link href="/small-gathering-catering-dwarka" className="hover:text-amber-400 transition-colors">
-                Small Gathering Catering
-              </Link>
-            </li>
-          </ul>
-        </div>
-
-        {/* Contacts & Coordinates Column */}
-        <div className="md:col-span-3 space-y-4">
-          <div className="text-white font-bold text-[10px] uppercase tracking-wider">Our Location & Coordinates</div>
-          <ul className="space-y-3 text-slate-400 text-[11px]">
-            <li className="flex items-start gap-2">
-              <MapPin className="w-4 h-4 text-amber-500 flex-shrink-0 mt-0.5" />
-              <div>
-                <a
-                  href={footer.mapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-white transition-colors font-medium leading-relaxed block"
-                >
+          <div className="md:col-span-3">
+            <h2 className={headCls}>Contact</h2>
+            <ul className="space-y-4">
+              <li className="flex items-start gap-3">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0" />
+                <a href={footer.mapsUrl} target="_blank" rel="noopener noreferrer" className={`${linkCls} leading-relaxed`}>
                   {footer.locationText}
                 </a>
-                <span className="text-[9px] text-slate-400 block mt-0.5">Click to view on Google Maps</span>
-              </div>
-            </li>
-            <li className="flex items-center gap-2">
-              <Phone className="w-4 h-4 text-amber-400 flex-shrink-0" />
-              <a href={`tel:${footer.phone.replace(/[^0-9+]/g, "")}`} className="hover:text-white transition-colors font-medium">
-                {footer.phone}
-              </a>
-            </li>
-            <li className="flex items-center gap-2">
-              <Mail className="w-4 h-4 text-amber-400 flex-shrink-0" />
-              <a href={`mailto:${footer.email}`} className="hover:text-white transition-colors font-medium">
-                {footer.email}
-              </a>
-            </li>
-          </ul>
+              </li>
+              <li className="flex items-center gap-3">
+                <Phone className="h-4 w-4 shrink-0" />
+                <a href={`tel:${footer.phone.replace(/[^0-9+]/g, "")}`} className={linkCls}>{footer.phone}</a>
+              </li>
+              <li className="flex items-center gap-3">
+                <Mail className="h-4 w-4 shrink-0" />
+                <a href={`mailto:${footer.email}`} className={`${linkCls} break-all`}>{footer.email}</a>
+              </li>
+            </ul>
+          </div>
         </div>
 
-      </div>
-
-      {/* Copyright & Policies Row */}
-      <div className="max-w-7xl mx-auto pt-8 flex flex-col md:flex-row items-center justify-between gap-6">
-        <p className="text-slate-400 text-[10px] text-center md:text-left font-medium">
-          {footer.copyrightText}
-        </p>
-
-        {/* Policy Links Grid */}
-        <div className="flex flex-wrap justify-center gap-x-4 gap-y-2 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
-          {legalPolicies.map((policy) => (
-            <button
-              key={policy.name}
-              onClick={() => setActivePolicy({ title: policy.name, content: policy.content })}
-              className="hover:text-amber-400 transition-colors"
-            >
-              {policy.name}
+        <div className="mt-14 flex flex-col gap-4 border-t border-stone-800 pt-8 md:flex-row md:items-center md:justify-between">
+          <p className="text-stone-500">{footer.copyrightText}</p>
+          <div className="flex flex-wrap gap-x-6 gap-y-2">
+            {legalPolicies.map((policy) => (
+              <button key={policy.name} onClick={() => setActivePolicy({ title: policy.name, content: policy.content })} className={linkCls}>
+                {policy.name}
+              </button>
+            ))}
+            <button onClick={() => window.dispatchEvent(new Event("open-cookie-preferences"))} className={linkCls}>
+              Cookie preferences
             </button>
-          ))}
-          <button
-            onClick={() => window.dispatchEvent(new Event("open-cookie-preferences"))}
-            className="hover:text-amber-300 text-amber-400 font-semibold transition-colors"
-          >
-            Cookie Preferences
-          </button>
+          </div>
         </div>
       </div>
 
-      {/* Legal Policies Modal Overlay */}
       {activePolicy && (
-        <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 rounded-3xl w-full max-w-2xl border border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col max-h-[80vh] overflow-hidden">
-            {/* Modal Header */}
-            <div className="p-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50/50 dark:bg-slate-800/40">
-              <div className="flex items-center gap-2">
-                {getPolicyIcon(activePolicy.title)}
-                <div className="font-bold text-base text-slate-900 dark:text-white">{activePolicy.title}</div>
-              </div>
-              <button
-                onClick={() => setActivePolicy(null)}
-                aria-label="Close policy modal"
-                className="p-1.5 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center"
-                title="Close modal"
-              >
-                <X className="w-4.5 h-4.5" />
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={activePolicy.title}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-stone-950/70 p-4"
+          onClick={(e) => e.target === e.currentTarget && setActivePolicy(null)}
+        >
+          <div className="flex max-h-[80vh] w-full max-w-2xl flex-col overflow-hidden rounded-xl bg-white text-stone-800 shadow-xl dark:bg-stone-900 dark:text-stone-100">
+            <div className="flex items-center justify-between border-b border-stone-200 px-6 py-4 dark:border-stone-800">
+              <h2 className="text-base font-semibold">{activePolicy.title}</h2>
+              <button onClick={() => setActivePolicy(null)} aria-label="Close" className="-mr-2 p-2 text-stone-500 hover:text-stone-900 dark:hover:text-white">
+                <X className="h-5 w-5" />
               </button>
             </div>
-
-            {/* Modal Content */}
-            <div className="p-6 overflow-y-auto prose prose-slate dark:prose-invert max-w-none text-xs leading-relaxed space-y-4">
-              {activePolicy.content.split("\n").map((line, lIdx) => {
-                if (line.startsWith("# ")) {
-                  return <h1 key={lIdx} className="text-lg font-bold text-slate-900 dark:text-white border-b dark:border-slate-800 pb-1 mt-4">{line.replace("# ", "")}</h1>;
-                }
-                if (line.startsWith("## ")) {
-                  return <h2 key={lIdx} className="text-sm font-bold text-slate-800 dark:text-slate-200 mt-3">{line.replace("## ", "")}</h2>;
-                }
+            <div className="space-y-3 overflow-y-auto px-6 py-5 text-sm leading-relaxed">
+              {activePolicy.content.split("\n").map((line, i) => {
+                if (line.startsWith("# ")) return <h3 key={i} className="mt-2 text-lg font-semibold">{line.replace("# ", "")}</h3>;
+                if (line.startsWith("## ")) return <h4 key={i} className="mt-2 font-semibold">{line.replace("## ", "")}</h4>;
                 if (!line.trim()) return null;
-                return <p key={lIdx} className="text-slate-600 dark:text-slate-300 font-medium">{line}</p>;
+                return <p key={i} className="text-stone-600 dark:text-stone-300">{line}</p>;
               })}
             </div>
-
-            {/* Modal Footer */}
-            <div className="p-4 border-t border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40 flex justify-end">
-              <button
-                onClick={() => setActivePolicy(null)}
-                className="bg-amber-500 hover:bg-amber-600 text-white font-bold text-[10px] uppercase py-2.5 px-6 rounded-xl transition-all shadow-sm active:scale-95"
-              >
-                Close Policy
-              </button>
+            <div className="flex justify-end border-t border-stone-200 px-6 py-4 dark:border-stone-800">
+              <button onClick={() => setActivePolicy(null)} className="btn-primary">Close</button>
             </div>
           </div>
         </div>

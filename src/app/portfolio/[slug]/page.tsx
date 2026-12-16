@@ -5,6 +5,7 @@ import { PortfolioDetailView } from "@/components/portfolio/PortfolioDetailView"
 import Link from "next/link";
 import Image from "next/image";
 import { Header } from "@/components/Header";
+import { JsonLd } from "@/components/JsonLd";
 
 import { Footer } from "@/components/Footer";
 
@@ -143,8 +144,9 @@ export default async function PortfolioDetailPage({ params }: PageProps) {
   });
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 font-sans transition-colors">
+    <div className="min-h-screen bg-[#FBFAF7] text-stone-900 font-sans transition-colors">
       {/* Header Navigation */}
+      <JsonLd crumbs={[[portfolio.title, `/portfolio/${params.slug}`]]} />
       <Header />
 
       {/* Page Body */}

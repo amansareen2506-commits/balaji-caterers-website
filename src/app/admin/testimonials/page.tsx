@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { MessageSquare, Plus, Trash2, Edit2, Loader2, CheckCircle2, AlertCircle, Eye, EyeOff, Star, User } from "lucide-react";
+import { MessageSquare, Plus, Trash2, Edit2, Loader2, CheckCircle2, AlertCircle, Eye, EyeOff, Star, User } from "@/components/icons";
 
 export default function TestimonialsAdminPage() {
   const [testimonials, setTestimonials] = useState<any[]>([]);

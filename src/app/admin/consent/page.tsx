@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ShieldCheck, Loader2, RefreshCw } from "lucide-react";
+import { ShieldCheck, Loader2, RefreshCw } from "@/components/icons";
 
 export default function ConsentLogsPage() {
   const [logs, setLogs] = useState<any[]>([]);

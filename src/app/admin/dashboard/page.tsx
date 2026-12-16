@@ -15,7 +15,7 @@ import {
   Calendar,
   Layers,
   ChevronRight,
-} from "lucide-react";
+} from "@/components/icons";
 
 export default async function AdminDashboardPage() {
   const session = await getServerSession(authOptions);

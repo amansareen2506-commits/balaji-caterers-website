@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { X } from "lucide-react";
+import { X } from "@/components/icons";
 
 // Color gradients per category for the overlay
 const CATEGORY_COLORS: Record<string, string> = {
@@ -62,10 +62,10 @@ export function FrontendGallery({ items }: { items: any[] }) {
   };
 
   return (
-    <div className="space-y-12">
+    <div className="space-y-8">
       {/* Bento Grid */}
       {items.length === 0 ? (
-        <div className="text-center py-12 text-slate-400 text-sm">
+        <div className="text-center py-12 text-stone-400 text-sm">
           No portfolio photos available yet.
         </div>
       ) : (
@@ -77,7 +77,7 @@ export function FrontendGallery({ items }: { items: any[] }) {
               <div
                 key={item.id}
                 onClick={() => setActiveLightbox(item)}
-                className={`${getBentoClass(index)} ${getMinHeight(index)} rounded-3xl overflow-hidden relative group cursor-pointer transition-all duration-[350ms] hover:scale-[1.025] hover:shadow-[0_20px_50px_rgba(0,0,0,0.18)] hover:z-10`}
+                className={`${getBentoClass(index)} ${getMinHeight(index)} rounded-xl overflow-hidden relative group cursor-pointer transition-all duration-[350ms] hover:scale-[1.025] hover:shadow-[0_20px_50px_rgba(0,0,0,0.18)] hover:z-10`}
               >
                 {/* Background Image */}
                 <img
@@ -96,7 +96,7 @@ export function FrontendGallery({ items }: { items: any[] }) {
 
                 {/* Label Pill */}
                 <div className="absolute bottom-5 left-5 z-10">
-                  <span className="inline-block bg-white/95 backdrop-blur-sm text-slate-900 font-bold text-sm px-5 py-2.5 rounded-full shadow-lg transition-transform duration-[350ms] group-hover:-translate-y-1">
+                  <span className="inline-block text-white font-medium text-sm [text-shadow:0_1px_3px_rgb(0_0_0/0.7)] transition-transform duration-[350ms] group-hover:-translate-y-1">
                     {item.title}
                   </span>
                 </div>
@@ -109,16 +109,16 @@ export function FrontendGallery({ items }: { items: any[] }) {
       {/* Lightbox Modal */}
       {activeLightbox && (
         <div
-          className="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-50 flex items-center justify-center p-4"
+          className="fixed inset-0 bg-stone-950/90 z-50 flex items-center justify-center p-4"
           onClick={() => setActiveLightbox(null)}
         >
           <div
-            className="relative max-w-5xl w-full bg-slate-900 rounded-3xl overflow-hidden border border-slate-800 shadow-2xl"
+            className="relative max-w-5xl w-full bg-stone-900 rounded-xl overflow-hidden border border-stone-800"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               onClick={() => setActiveLightbox(null)}
-              className="absolute top-4 right-4 z-10 p-2.5 rounded-full bg-slate-950/80 text-white hover:text-amber-400 transition-colors"
+              className="absolute top-4 right-4 z-10 p-2.5 rounded-full bg-stone-950/80 text-white hover:text-amber-400 transition-colors"
             >
               <X className="w-6 h-6" />
             </button>
@@ -131,9 +131,9 @@ export function FrontendGallery({ items }: { items: any[] }) {
               />
             </div>
 
-            <div className="p-6 bg-slate-900 border-t border-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div className="p-6 bg-stone-900 border-t border-stone-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-amber-400">
+                <span className="text-xs font-bold text-amber-400">
                   {activeLightbox.category}
                 </span>
                 <h3 className="font-bold text-xl text-white">
@@ -143,9 +143,9 @@ export function FrontendGallery({ items }: { items: any[] }) {
               <a
                 href="#contact"
                 onClick={() => setActiveLightbox(null)}
-                className="px-6 py-2.5 rounded-full bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-bold text-xs whitespace-nowrap shadow-md shadow-amber-500/20"
+                className="btn-primary h-10 whitespace-nowrap"
               >
-                Book Similar Setup ✨
+                Book a similar setup
               </a>
             </div>
           </div>
