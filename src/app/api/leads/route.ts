@@ -108,6 +108,13 @@ export async function POST(req: Request) {
       );
     }
 
+    if (body.consent !== true) {
+      return NextResponse.json(
+        { success: false, error: "Please tick the consent box so we can contact you about your enquiry." },
+        { status: 400 }
+      );
+    }
+
     // Phone format check (must be at least 10 digits)
     const cleanedPhone = phone.replace(/[^0-9+]/g, "");
     if (cleanedPhone.length < 10) {
@@ -145,6 +152,11 @@ export async function POST(req: Request) {
         status: "NEW",
       },
     });
+
+    // DPDP: keep a record that consent was given. Never fail the enquiry over it.
+    await prisma.consentLog
+      .create({ data: { ipAddress: clientIp, userAgent: req.headers.get("user-agent"), privacyConsent: true } })
+      .catch((e) => console.error("Consent log failed:", e));
 
     return NextResponse.json({ success: true, lead }, { status: 201 });
   } catch (error: any) {

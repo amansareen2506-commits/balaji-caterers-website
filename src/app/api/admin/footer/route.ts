@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
 import { requireAdminSession } from "@/lib/auth-guards";
 import { prisma } from "@/lib/prisma";
+import { LEGAL_DEFAULTS, legalText, type LegalField } from "@/lib/legal";
 
 export async function GET() {
   const auth = await requireAdminSession();
@@ -22,6 +23,7 @@ export async function GET() {
       },
     });
 
+    for (const k of Object.keys(LEGAL_DEFAULTS) as LegalField[]) footer[k] = legalText(k, footer[k]);
     return NextResponse.json({ footer });
   } catch (error) {
     console.error("Admin Footer GET Error:", error);
@@ -69,7 +71,9 @@ export async function PATCH(req: Request) {
       },
     });
 
-    revalidatePath("/");
+    for (const path of ["/", "/privacy-policy", "/terms", "/terms-of-service", "/refund-policy", "/cancellation-policy", "/cookie-policy", "/disclaimer"]) {
+      revalidatePath(path);
+    }
 
     return NextResponse.json({ success: true, footer });
   } catch (error: any) {

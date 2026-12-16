@@ -227,7 +227,8 @@ export default function AdminFooterPage() {
 
           {/* Tab 2: Legal policy markdowns */}
           {activeTab === "policies" && (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 gap-6">
+              <p className="text-xs text-slate-500">This text is what visitors see on each legal page. Formatting: start a line with ## for a heading, - for a bullet, and wrap words in **two stars** for bold. Clear a box and save to restore the default text.</p>
               
               {/* Privacy Policy */}
               <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-2">
@@ -235,7 +236,7 @@ export default function AdminFooterPage() {
                   <ShieldCheck className="w-4.5 h-4.5 text-amber-500" /> Privacy Policy
                 </h3>
                 <textarea
-                  rows={8}
+                  rows={18}
                   value={privacyPolicy}
                   onChange={(e) => setPrivacyPolicy(e.target.value)}
                   className="w-full bg-slate-50 border border-slate-200 rounded-xl py-2 px-3 text-xs focus:ring-1 focus:ring-amber-500 focus:outline-none"
@@ -248,7 +249,7 @@ export default function AdminFooterPage() {
                   <Landmark className="w-4.5 h-4.5 text-amber-500" /> Terms & Conditions
                 </h3>
                 <textarea
-                  rows={8}
+                  rows={18}
                   value={termsOfService}
                   onChange={(e) => setTermsOfService(e.target.value)}
                   className="w-full bg-slate-50 border border-slate-200 rounded-xl py-2 px-3 text-xs focus:ring-1 focus:ring-amber-500 focus:outline-none"
@@ -261,7 +262,7 @@ export default function AdminFooterPage() {
                   <FileText className="w-4.5 h-4.5 text-amber-500" /> Refund Policy
                 </h3>
                 <textarea
-                  rows={8}
+                  rows={18}
                   value={refundPolicy}
                   onChange={(e) => setRefundPolicy(e.target.value)}
                   className="w-full bg-slate-50 border border-slate-200 rounded-xl py-2 px-3 text-xs focus:ring-1 focus:ring-amber-500 focus:outline-none"
@@ -274,7 +275,7 @@ export default function AdminFooterPage() {
                   <FileQuestion className="w-4.5 h-4.5 text-amber-500" /> Cancellation Policy
                 </h3>
                 <textarea
-                  rows={8}
+                  rows={18}
                   value={cancellationPolicy}
                   onChange={(e) => setCancellationPolicy(e.target.value)}
                   className="w-full bg-slate-50 border border-slate-200 rounded-xl py-2 px-3 text-xs focus:ring-1 focus:ring-amber-500 focus:outline-none"
@@ -287,7 +288,7 @@ export default function AdminFooterPage() {
                   <Info className="w-4.5 h-4.5 text-amber-500" /> Cookie Policy
                 </h3>
                 <textarea
-                  rows={8}
+                  rows={18}
                   value={cookiePolicy}
                   onChange={(e) => setCookiePolicy(e.target.value)}
                   className="w-full bg-slate-50 border border-slate-200 rounded-xl py-2 px-3 text-xs focus:ring-1 focus:ring-amber-500 focus:outline-none"
@@ -300,7 +301,7 @@ export default function AdminFooterPage() {
                   <HelpCircle className="w-4.5 h-4.5 text-amber-500" /> Disclaimer
                 </h3>
                 <textarea
-                  rows={8}
+                  rows={18}
                   value={disclaimer}
                   onChange={(e) => setDisclaimer(e.target.value)}
                   className="w-full bg-slate-50 border border-slate-200 rounded-xl py-2 px-3 text-xs focus:ring-1 focus:ring-amber-500 focus:outline-none"

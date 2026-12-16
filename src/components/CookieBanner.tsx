@@ -6,11 +6,19 @@ import { Cookie, X, Check, Shield } from "@/components/icons";
 export default function CookieBanner() {
   const [show, setShow] = useState(false);
   const [isCustomizing, setIsCustomizing] = useState(false);
-  const [whatsappConsent, setWhatsappConsent] = useState(true);
+  const [whatsappConsent, setWhatsappConsent] = useState(false);
   const [marketingConsent, setMarketingConsent] = useState(false);
-  const [analyticsConsent, setAnalyticsConsent] = useState(true);
+  const [analyticsConsent, setAnalyticsConsent] = useState(false);
 
   useEffect(() => {
+    // Reopen preferences from the footer (works before and after a choice is saved)
+    const handleReopen = () => {
+      setIsCustomizing(true);
+      setShow(true);
+    };
+    window.addEventListener("open-cookie-preferences", handleReopen);
+    let timer: ReturnType<typeof setTimeout> | undefined;
+
     // Check saved cookie consent and 365-day expiry
     const savedConsent = localStorage.getItem("verma_cookie_consent");
     if (savedConsent) {
@@ -28,18 +36,13 @@ export default function CookieBanner() {
       }
     } else {
       // Show banner after brief delay
-      const timer = setTimeout(() => setShow(true), 1500);
-      return () => clearTimeout(timer);
+      timer = setTimeout(() => setShow(true), 1500);
     }
 
-    // Listen for custom trigger event from Footer/Menu to reopen preferences
-    const handleReopen = () => {
-      setIsCustomizing(true);
-      setShow(true);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("open-cookie-preferences", handleReopen);
     };
-
-    window.addEventListener("open-cookie-preferences", handleReopen);
-    return () => window.removeEventListener("open-cookie-preferences", handleReopen);
   }, []);
 
   const saveConsent = async (whatsapp: boolean, marketing: boolean, analytics: boolean) => {
@@ -53,6 +56,7 @@ export default function CookieBanner() {
     };
 
     localStorage.setItem("verma_cookie_consent", JSON.stringify(consentRecord));
+    window.dispatchEvent(new Event("cookie-consent-changed"));
     setShow(false);
     setIsCustomizing(false);
 

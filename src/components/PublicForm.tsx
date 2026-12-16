@@ -117,6 +117,7 @@ export function PublicForm({
 
   // Honeypot anti-spam field
   const [honey, setHoney] = useState("");
+  const [consent, setConsent] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -150,6 +151,7 @@ export function PublicForm({
       eventDate,
       guestCount,
       message,
+      consent,
       ...attribution,
     };
 
@@ -328,9 +330,19 @@ ${message ? "*Details:* " + message : ""}`.trim();
           />
         </div>
 
-        <p className="text-xs text-stone-500">
-          By submitting, you agree to be contacted by phone or WhatsApp regarding your enquiry. See our <a href="/privacy-policy" className="underline underline-offset-2 hover:text-stone-900">Privacy Policy</a>.
-        </p>
+        <label className="flex items-start gap-3 text-xs leading-relaxed text-stone-500">
+          <input
+            type="checkbox"
+            required
+            checked={consent}
+            onChange={(e) => setConsent(e.target.checked)}
+            className="mt-0.5 h-4 w-4 shrink-0 accent-stone-900"
+          />
+          <span>
+            I consent to Verma Caterers &amp; Events using the details above to respond to my enquiry and contact me by phone, WhatsApp or email, as described in the{" "}
+            <a href="/privacy-policy" target="_blank" className="underline underline-offset-2 hover:text-stone-900">Privacy Policy</a>. I can withdraw this consent at any time.
+          </span>
+        </label>
 
         <button
           type="submit"

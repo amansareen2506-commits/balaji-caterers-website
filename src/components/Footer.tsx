@@ -37,8 +37,6 @@ export function Footer() {
   const [socials, setSocials] = useState<any[]>([]);
   const [logoUrl, setLogoUrl] = useState<string>("/verma-logo-dark.webp");
 
-  // Policy Modal state
-  const [activePolicy, setActivePolicy] = useState<{ title: string; content: string } | null>(null);
 
   useEffect(() => {
     fetch("/api/footer")
@@ -65,24 +63,15 @@ export function Footer() {
   };
 
   const legalPolicies = [
-    { name: "Privacy Policy", content: footer.privacyPolicy },
-    { name: "Terms & Conditions", content: footer.termsOfService },
-    { name: "Refund Policy", content: footer.refundPolicy },
-    { name: "Cancellation Policy", content: footer.cancellationPolicy },
-    { name: "Cookie Policy", content: footer.cookiePolicy },
-    { name: "Disclaimer", content: footer.disclaimer },
+    { name: "Privacy Policy", href: "/privacy-policy" },
+    { name: "Terms & Conditions", href: "/terms" },
+    { name: "Refund Policy", href: "/refund-policy" },
+    { name: "Cancellation Policy", href: "/cancellation-policy" },
+    { name: "Cookie Policy", href: "/cookie-policy" },
+    { name: "Disclaimer", href: "/disclaimer" },
   ];
 
   // Close modal on Escape key
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && activePolicy) {
-        setActivePolicy(null);
-      }
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [activePolicy]);
 
   const quickLinks = [
     { label: "Home", href: "/" },
@@ -181,9 +170,9 @@ export function Footer() {
           <p className="text-stone-500">{footer.copyrightText}</p>
           <div className="flex flex-wrap gap-x-6 gap-y-2">
             {legalPolicies.map((policy) => (
-              <button key={policy.name} onClick={() => setActivePolicy({ title: policy.name, content: policy.content })} className={linkCls}>
+              <a key={policy.name} href={policy.href} className={linkCls}>
                 {policy.name}
-              </button>
+              </a>
             ))}
             <button onClick={() => window.dispatchEvent(new Event("open-cookie-preferences"))} className={linkCls}>
               Cookie preferences
@@ -192,35 +181,6 @@ export function Footer() {
         </div>
       </div>
 
-      {activePolicy && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={activePolicy.title}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-stone-950/70 p-4"
-          onClick={(e) => e.target === e.currentTarget && setActivePolicy(null)}
-        >
-          <div className="flex max-h-[80vh] w-full max-w-2xl flex-col overflow-hidden rounded-xl bg-white text-stone-800 shadow-xl dark:bg-stone-900 dark:text-stone-100">
-            <div className="flex items-center justify-between border-b border-stone-200 px-6 py-4 dark:border-stone-800">
-              <h2 className="text-base font-semibold">{activePolicy.title}</h2>
-              <button onClick={() => setActivePolicy(null)} aria-label="Close" className="-mr-2 p-2 text-stone-500 hover:text-stone-900 dark:hover:text-white">
-                <X className="h-5 w-5" />
-              </button>
-            </div>
-            <div className="space-y-3 overflow-y-auto px-6 py-5 text-sm leading-relaxed">
-              {activePolicy.content.split("\n").map((line, i) => {
-                if (line.startsWith("# ")) return <h3 key={i} className="mt-2 text-lg font-semibold">{line.replace("# ", "")}</h3>;
-                if (line.startsWith("## ")) return <h4 key={i} className="mt-2 font-semibold">{line.replace("## ", "")}</h4>;
-                if (!line.trim()) return null;
-                return <p key={i} className="text-stone-600 dark:text-stone-300">{line}</p>;
-              })}
-            </div>
-            <div className="flex justify-end border-t border-stone-200 px-6 py-4 dark:border-stone-800">
-              <button onClick={() => setActivePolicy(null)} className="btn-primary">Close</button>
-            </div>
-          </div>
-        </div>
-      )}
     </footer>
   );
 }
