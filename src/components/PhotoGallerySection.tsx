@@ -17,8 +17,7 @@ interface PhotoGallerySectionProps {
 
 export function PhotoGallerySection({ galleryItems }: PhotoGallerySectionProps) {
   const [lightboxImg, setLightboxImg] = useState<GalleryItem | null>(null);
-  const [speed, setSpeed] = useState<"slow" | "normal" | "fast">("normal");
-  const [isPaused, setIsPaused] = useState(false);
+  const speed = "normal" as "slow" | "normal" | "fast";
   const [hoverPaused, setHoverPaused] = useState(false);
 
   // Speed in seconds for full loop
@@ -88,56 +87,7 @@ export function PhotoGallerySection({ galleryItems }: PhotoGallerySectionProps) 
           Explore our authentic catering setups, live food counters, table arrangements, and thematic floral decors across Delhi NCR.
         </p>
 
-        {/* Speed & Pause Controls Bar */}
-        <div className="pt-2 flex items-center justify-center gap-2 text-xs">
-          <button
-            onClick={() => setIsPaused(!isPaused)}
-            aria-label={isPaused ? "Resume gallery scroll" : "Pause gallery scroll"}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-semibold border transition-all ${
-              isPaused
-                ? "bg-stone-900 text-white border-stone-900"
-                : "bg-white dark:bg-stone-900 text-stone-700 dark:text-stone-300 border-stone-200 dark:border-stone-800 hover:border-amber-500"
-            }`}
-          >
-            <span>{isPaused ? "Resume" : "Pause"}</span>
-          </button>
-
-          <div className="inline-flex items-center bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-xl p-0.5">
-            <button
-              onClick={() => { setSpeed("slow"); setIsPaused(false); }}
-              aria-label="Set slow speed"
-              className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-all ${
-                speed === "slow"
-                  ? "bg-stone-900 text-white dark:bg-white dark:text-stone-900 "
-                  : "text-stone-600 dark:text-stone-400 hover:text-amber-700 dark:hover:text-amber-400"
-              }`}
-            >
-              Slow
-            </button>
-            <button
-              onClick={() => { setSpeed("normal"); setIsPaused(false); }}
-              aria-label="Set normal smooth speed"
-              className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-all ${
-                speed === "normal"
-                  ? "bg-stone-900 text-white dark:bg-white dark:text-stone-900 "
-                  : "text-stone-600 dark:text-stone-400 hover:text-amber-700 dark:hover:text-amber-400"
-              }`}
-            >
-              Smooth
-            </button>
-            <button
-              onClick={() => { setSpeed("fast"); setIsPaused(false); }}
-              aria-label="Set fast speed"
-              className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-all ${
-                speed === "fast"
-                  ? "bg-stone-900 text-white dark:bg-white dark:text-stone-900 "
-                  : "text-stone-600 dark:text-stone-400 hover:text-amber-700 dark:hover:text-amber-400"
-              }`}
-            >
-              Fast
-            </button>
-          </div>
-        </div>
+        
       </div>
 
       {/* Infinite Scrolling Horizontal Marquee with Perfectly Seamless Dual Track */}
@@ -152,7 +102,7 @@ export function PhotoGallerySection({ galleryItems }: PhotoGallerySectionProps) 
             className="flex gap-6 pr-6 shrink-0 gallery-marquee-track"
             style={{
               animation: `seamlessGalleryScroll ${speedSeconds}s linear infinite`,
-              animationPlayState: isPaused || hoverPaused ? "paused" : "running",
+              animationPlayState: hoverPaused ? "paused" : "running",
             }}
           >
             {baseItems.map((item, idx) => renderCard(item, "track1", idx))}
@@ -164,7 +114,7 @@ export function PhotoGallerySection({ galleryItems }: PhotoGallerySectionProps) 
             aria-hidden="true"
             style={{
               animation: `seamlessGalleryScroll ${speedSeconds}s linear infinite`,
-              animationPlayState: isPaused || hoverPaused ? "paused" : "running",
+              animationPlayState: hoverPaused ? "paused" : "running",
             }}
           >
             {baseItems.map((item, idx) => renderCard(item, "track2", idx))}

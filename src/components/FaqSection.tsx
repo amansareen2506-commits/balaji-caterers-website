@@ -41,12 +41,13 @@ export default function FaqSection() {
 
   return (
     <section id="faqs" className="section border-t border-stone-200 dark:border-stone-800">
-      <div className="wrap max-w-3xl">
+      <div className="wrap grid gap-8 lg:grid-cols-12 lg:gap-16">
+        <div className="lg:col-span-4 lg:sticky lg:top-28 lg:self-start">
         <h2 className="h2">Frequently asked questions</h2>
         <p className="lead mt-4">Catering packages, menu options, décor services and booking terms.</p>
 
-        <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-          <div className="relative sm:flex-1">
+        <div className="mt-8">
+          <div className="relative">
             <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
             <input
               type="search"
@@ -60,7 +61,7 @@ export default function FaqSection() {
         </div>
 
         {categories.length > 2 && (
-          <div className="mt-4 flex flex-wrap gap-2" role="tablist" aria-label="FAQ categories">
+          <div className="mt-4 flex flex-wrap gap-1" role="tablist" aria-label="FAQ categories">
             {categories.map((cat) => (
               <button
                 key={cat}
@@ -81,11 +82,13 @@ export default function FaqSection() {
             ))}
           </div>
         )}
+        </div>
 
+        <div className="lg:col-span-8">
         {filtered.length === 0 ? (
-          <p className="mt-8 text-stone-500">No questions match your search. Try another keyword.</p>
+          <p className="py-6 text-stone-500">No questions match your search. Try another keyword.</p>
         ) : (
-          <div className="mt-8 divide-y divide-stone-200 border-y border-stone-200 dark:divide-stone-800 dark:border-stone-800">
+          <div className="divide-y divide-stone-200 border-y border-stone-200 dark:divide-stone-800 dark:border-stone-800">
             {filtered.map((faq) => {
               const isOpen = openId === faq.id;
               return (
@@ -93,9 +96,9 @@ export default function FaqSection() {
                   <button
                     onClick={() => toggleAccordion(faq.id)}
                     aria-expanded={isOpen}
-                    className="flex w-full items-center justify-between gap-4 py-5 text-left"
+                    className="flex w-full items-center justify-between gap-4 py-6 text-left"
                   >
-                    <span className="font-medium text-stone-900 dark:text-white">{faq.question}</span>
+                    <span className="text-base font-medium text-stone-900 dark:text-white sm:text-lg">{faq.question}</span>
                     <ChevronDown className={`h-5 w-5 shrink-0 text-stone-500 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`} />
                   </button>
                   {isOpen && <p className="pb-6 pr-9 leading-relaxed text-stone-600 dark:text-stone-300">{faq.answer}</p>}
@@ -104,6 +107,7 @@ export default function FaqSection() {
             })}
           </div>
         )}
+        </div>
       </div>
     </section>
   );
