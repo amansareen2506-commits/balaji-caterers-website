@@ -22,9 +22,9 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://vermacaterersevents.com"),
-  title: "Verma Caterers & Events | Catering & Event Management in Delhi NCR",
+  title: "Caterers in Delhi NCR | Wedding & Event Catering | Verma Caterers",
   description:
-    "Verma Caterers & Events offers premium wedding, party & corporate catering, floral décor, DJ setup, and full event management across Delhi, Dwarka & Gurugram.",
+    "Caterers in Delhi for weddings, parties and corporate events. Veg & non-veg menus, decor and DJ across Dwarka, Gurugram and Noida. Call +91 98104 83544.",
   manifest: "/manifest.json",
   alternates: {
     canonical: "https://vermacaterersevents.com",
@@ -39,9 +39,9 @@ export const metadata: Metadata = {
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
   openGraph: {
-    title: "Verma Caterers & Events | Catering & Event Management in Delhi NCR",
+    title: "Caterers in Delhi NCR | Wedding & Event Catering | Verma Caterers",
     description:
-      "Verma Caterers & Events offers premium wedding, party & corporate catering, floral décor, DJ setup, and full event management across Delhi, Dwarka & Gurugram.",
+      "Caterers in Delhi for weddings, parties and corporate events. Veg & non-veg menus, decor and DJ across Dwarka, Gurugram and Noida. Call +91 98104 83544.",
     url: "https://vermacaterersevents.com",
     siteName: "Verma Caterers & Events",
     images: [
@@ -55,9 +55,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Verma Caterers & Events | Catering & Event Management in Delhi NCR",
+    title: "Caterers in Delhi NCR | Wedding & Event Catering | Verma Caterers",
     description:
-      "Verma Caterers & Events offers premium wedding, party & corporate catering, floral décor, DJ setup, and full event management across Delhi, Dwarka & Gurugram.",
+      "Caterers in Delhi for weddings, parties and corporate events. Veg & non-veg menus, decor and DJ across Dwarka, Gurugram and Noida. Call +91 98104 83544.",
     images: ["/verma-logo-512.png"],
   },
 };
